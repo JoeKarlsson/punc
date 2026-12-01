@@ -32,6 +32,16 @@ export default [
         },
     },
     {
-        ignores: ['dist/', 'node_modules/', 'coverage/'],
+        // Comments that excuse unfinished code: finish the code, or open an issue and link it.
+        files: ['**/*.ts', '**/*.mjs', '**/*.js'],
+        rules: {
+            'no-warning-comments': ['error', {
+                terms: ['todo', 'fixme', 'xxx', 'for now', 'temporary', 'temporarily', 'placeholder', 'stopgap', 'quick fix', 'quick hack', 'hack', 'hacky', 'kludge', 'band-aid', 'good enough', 'not implemented', 'not yet implemented'],
+                location: 'anywhere',
+            }],
+        },
+    },
+    {
+        ignores: ['dist/', 'node_modules/', 'coverage/', 'site-dist/', 'texts/'],
     },
 ];

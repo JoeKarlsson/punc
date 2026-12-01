@@ -109,10 +109,8 @@ async function showBook(book: ShownBook, loadPages: () => Promise<string[]>, tit
       setUpPages(await loadPages());
       return;
     }
-    // Canvas text uses whatever font is loaded at draw time. A blocked or failed font
-    // download (content blockers, crawlers) rejects with a NetworkError; draw in the
-    // fallback font rather than leaving the view blank.
-    await document.fonts.load('20px Fraunces').catch(() => undefined);
+    // Canvas text uses whatever font is loaded at draw time.
+    await document.fonts.load('20px Fraunces').catch(() => undefined); // blocked font download (content blockers, crawlers): draw in the fallback font, not a blank view
     if (view === 'score') {
       createScoreScroller(byId('score'), book.marks);
       return;

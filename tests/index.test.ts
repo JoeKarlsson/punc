@@ -17,7 +17,7 @@ import {
   PuncResult,
   PDFResult,
 } from '../src/types';
-import { writeFile, unlink, stat } from 'fs/promises';
+import { writeFile, unlink, rm, stat } from 'fs/promises';
 import { mkdtempSync, readFileSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
@@ -522,8 +522,9 @@ describe('SVG Rendering Correctness', () => {
       const rectCount = (result.svg.match(/<rect/g) ?? []).length;
       expect(rectCount).toBeGreaterThanOrEqual(4); // at least: 1 bg + 3 punctuation stripes
     } finally {
-      await unlink(testFile).catch(() => null);
-      if (svgPath) await unlink(svgPath).catch(() => null);
+      // force: a file the test never got to create is fine; any other failure still throws
+      await rm(testFile, { force: true });
+      if (svgPath) await rm(svgPath, { force: true });
     }
   });
 

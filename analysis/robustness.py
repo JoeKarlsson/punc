@@ -24,8 +24,7 @@ def ci(bs, f, g, a, z, n=1000):
     for _ in range(n):
         s=[random.choice(A) for _ in A]+[random.choice(Z) for _ in Z]
         try: v.append(calc(s,f,g,a,z)[0])
-        # A resample can have no usable book in a period, or no drop at all; say how many were skipped
-        except (st.StatisticsError, ZeroDivisionError): pass
+        except (st.StatisticsError, ZeroDivisionError): pass  # no usable book in a period, or no drop; the count of skips is printed below
     if len(v) < n: print(f"  ({n-len(v)} of {n} resamples skipped: no usable books or no drop)", file=sys.stderr)
     v.sort(); return v[int(.025*len(v))], v[int(.975*len(v))]
 for sn, sf in SUBSETS.items():

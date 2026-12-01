@@ -1,7 +1,6 @@
 import { PuncOptions, PunctuationCount } from './types';
 import { defaultMapping } from './mapping';
 
-// Validate options and file path
 export function validateOptions(
   filePath: string,
   options?: PuncOptions | string
@@ -26,17 +25,18 @@ export function validateOptions(
     throw new TypeError('expected options to be either an object or a string');
   }
 
-  // Merge custom mapping with default mapping to ensure all keys are present
+  // Merged over the default mapping so every key is present; keys it doesn't know are dropped.
   const defaultMap = defaultMapping();
   const customMapping: Partial<PunctuationCount> = options.mapping || {};
 
-  // Only include keys that exist in the default mapping
   const filteredCustomMapping: Partial<PunctuationCount> = {};
   for (const key in customMapping) {
     const value = customMapping[key as keyof PunctuationCount];
-    if (key in defaultMap && value !== undefined) {
-      filteredCustomMapping[key as keyof PunctuationCount] = value;
+    if (!(key in defaultMap) || value === undefined) continue;
+    if (!Number.isFinite(value)) {
+      throw new TypeError(`mapping['${key}'] must be a number to count from, got ${String(value)}`);
     }
+    filteredCustomMapping[key as keyof PunctuationCount] = value;
   }
 
   const mergedMapping = { ...defaultMap, ...filteredCustomMapping };

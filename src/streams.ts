@@ -67,107 +67,38 @@ export function findWordsPerSentence(
   );
 }
 
-// Transform stream to find and count punctuation
+// Transform stream to find and count punctuation. Counts add to the values
+// already in `map` (validateOptions makes every one a number).
 export function findAndCount(map: PunctuationCount, dest: string[]): Transform {
   return through2.obj(function (
-    this: Transform,
     chunk: Buffer | string,
     _: unknown,
     callback: (error: Error | null, data?: string) => void
   ) {
-    try {
-      // Validate input parameters
-      if (typeof chunk !== 'string' && !Buffer.isBuffer(chunk)) {
-        throw new Error('Invalid chunk: expected Buffer or string');
-      }
+    const chunkStr = typeof chunk === 'string' ? chunk : chunk.toString('utf8');
 
-      if (!map || typeof map !== 'object') {
-        throw new Error('Invalid punctuation map: expected object');
-      }
-
-      if (!Array.isArray(dest)) {
-        throw new Error('Invalid destination array: expected array');
-      }
-
-      const chunkStr =
-        typeof chunk === 'string' ? chunk : chunk.toString('utf8');
-
-      if (typeof chunkStr !== 'string') {
-        throw new Error('Failed to convert chunk to string');
-      }
-
-      // Handle repeated punctuation patterns first
-      const repeatedPatterns = [
-        { pattern: /!!!+/g, key: '!!!' as keyof PunctuationCount },
-        { pattern: /\?\?\?+/g, key: '???' as keyof PunctuationCount },
-        { pattern: /\.\.\.+/g, key: '...' as keyof PunctuationCount },
-        { pattern: /---+/g, key: '---' as keyof PunctuationCount },
-      ];
-
-      for (const { pattern, key } of repeatedPatterns) {
-        try {
-          if (!(key in map)) {
-            continue; // Skip patterns not in the mapping
-          }
-
-          const matches = chunkStr.match(pattern);
-          if (matches && Array.isArray(matches)) {
-            const count = matches.length;
-            if (typeof map[key] === 'number' && !isNaN(map[key])) {
-              map[key] += count;
-              dest.push(...matches);
-            } else {
-              // Initialize invalid count values to 0 and continue processing
-              map[key] = count;
-              dest.push(...matches);
-            }
-          }
-        } catch (patternError) {
-          console.warn(
-            `Warning: Error processing pattern for key '${key}':`,
-            patternError
-          );
-        }
-      }
-
-      // Handle single character punctuation
-      // Use Array.from to properly handle Unicode characters
-      const characters = Array.from(chunkStr);
-      for (let i = 0; i < characters.length; i++) {
-        const punctuation = characters[i];
-
-        try {
-          if (punctuation && punctuation in map) {
-            const key = punctuation as keyof PunctuationCount;
-
-            if (typeof map[key] === 'number' && !isNaN(map[key])) {
-              map[key]++;
-              dest.push(punctuation);
-            } else {
-              // Initialize invalid count values to 1 and continue processing
-              map[key] = 1;
-              dest.push(punctuation);
-            }
-          }
-        } catch (charError) {
-          console.warn(
-            `Warning: Error processing character '${punctuation}':`,
-            charError
-          );
-        }
-      }
-
-      callback(null, chunkStr);
-    } catch (error) {
-      const errorMessage =
-        error instanceof Error
-          ? error.message
-          : 'Unknown error in punctuation detection';
-      const streamError = new Error(
-        `Punctuation detection error: ${errorMessage}`
-      );
-      this.emit('error', streamError);
-      callback(streamError, undefined);
+    // Runs like "!!!" count as their own mark as well as three "!"s.
+    const repeatedPatterns = [
+      { pattern: /!!!+/g, key: '!!!' as keyof PunctuationCount },
+      { pattern: /\?\?\?+/g, key: '???' as keyof PunctuationCount },
+      { pattern: /\.\.\.+/g, key: '...' as keyof PunctuationCount },
+      { pattern: /---+/g, key: '---' as keyof PunctuationCount },
+    ];
+    for (const { pattern, key } of repeatedPatterns) {
+      if (!(key in map)) continue;
+      const matches = chunkStr.match(pattern) ?? [];
+      map[key] += matches.length;
+      dest.push(...matches);
     }
+
+    // Array.from splits by code point, so marks outside the BMP stay whole.
+    for (const character of Array.from(chunkStr)) {
+      if (character in map) {
+        map[character as keyof PunctuationCount]++;
+        dest.push(character);
+      }
+    }
+
+    callback(null, chunkStr);
   });
 }

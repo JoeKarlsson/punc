@@ -332,6 +332,11 @@ describe('Core Functionality', () => {
       expect(() => validateOptions('   ')).toThrow();
     });
 
+    test('should throw on a mapping value that is not a number', () => {
+      const customMapping = { '!': 'five' } as unknown as PunctuationCount;
+      expect(() => validateOptions('test.txt', { mapping: customMapping })).toThrow(TypeError);
+    });
+
     test('should filter out keys not in the default mapping', () => {
       const customMapping = { '!': 5, notASymbol: 99 } as unknown as PunctuationCount;
       const result = validateOptions('test.txt', { mapping: customMapping });
@@ -354,26 +359,23 @@ describe('PDF Generation', () => {
       await unlink(result.pathToFile);
     });
 
-    test('should create PDF with custom options', async () => {
-      const result = await createPDF('tests/books/dream_speech', {
-        fontSize: 14,
-        lineHeight: 1.5,
-        margin: 20,
-      });
-      expect(result.success).toBe(true);
-      expect(result.pathToFile).toBeDefined();
-
-      // Clean up
-      const fs = await import('fs/promises');
-      try {
-        await fs.unlink(result.pathToFile);
-      } catch (error) {
-        // File might not exist, ignore error
-      }
+    test('a missing file rejects and leaves no PDF behind', async () => {
+      await expect(createPDF('non-existent-file.txt')).rejects.toThrow();
+      await expect(stat('non-existent-file.txt-visual.pdf')).rejects.toThrow();
     });
 
-    test('should handle non-existent file', async () => {
-      await expect(createPDF('non-existent-file.txt')).rejects.toThrow();
+    test('finds its font from any working directory', async () => {
+      const dir = mkdtempSync(join(tmpdir(), 'punc-pdf-'));
+      const testFile = join(dir, 'book.txt');
+      writeFileSync(testFile, 'Hello! How are you? Fine.');
+      const cwd = process.cwd();
+      process.chdir(dir);
+      try {
+        const result = await createPDF(testFile);
+        expect((await stat(result.pathToFile)).size).toBeGreaterThan(0);
+      } finally {
+        process.chdir(cwd);
+      }
     });
 
     test('should create PDF from test files', async () => {
@@ -385,13 +387,7 @@ describe('PDF Generation', () => {
         expect(result.success).toBe(true);
         expect(result.pathToFile).toBeDefined();
 
-        // Clean up PDF
-        const fs = await import('fs/promises');
-        try {
-          await fs.unlink(result.pathToFile);
-        } catch (error) {
-          // File might not exist, ignore error
-        }
+        await unlink(result.pathToFile);
       } finally {
         await unlink(testFile);
       }
@@ -832,7 +828,7 @@ describe('SVG Rendering Correctness — Score & Spiral', () => {
     await writeFile(testFile, 'Hello! World? Yes.');
     try {
       const result = await createSpiralSVG(testFile);
-      // marks are now rotated <text> elements, not circles
+      // marks are rotated <text> elements, not circles
       expect(result.svg).toContain('<text transform=');
       await unlink(result.pathToFile);
     } finally {
@@ -912,6 +908,17 @@ describe('punc() counts like the site does', () => {
     try {
       const result = await punc(testFile);
       expect(result.wordsPerSentence).toBeCloseTo(6, 5);
+    } finally {
+      await unlink(testFile);
+    }
+  });
+
+  test('the spaced-out text covers the whole file, not just the last chunk', async () => {
+    const testFile = 'tests/test-long-spaced.txt';
+    await writeFile(testFile, 'Hello, world. '.repeat(20000));
+    try {
+      const result = await punc(testFile);
+      expect(result.spaced.replace(/\s/g, '')).toBe(result.body);
     } finally {
       await unlink(testFile);
     }

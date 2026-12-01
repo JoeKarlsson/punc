@@ -13,7 +13,7 @@ test.beforeEach(({ page }) => {
 });
 
 test('nothing scrolls sideways at 390 or 320 pixels wide', async ({ page }) => {
-  // Ten page loads, each waiting for the whole shelf's data (2000 books) to settle.
+  // Ten page loads, each waiting for the whole shelf's data to settle.
   test.setTimeout(180_000);
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 800 });

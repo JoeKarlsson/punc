@@ -424,11 +424,11 @@ const firstAndLast = (points: TrendPoint[]) => {
 // A word joiner after the dash keeps the range on one line.
 export const spanText = (p: TrendPoint) => `${p.from}–\u2060${p.to - 1}`;
 
-// "10.1 semicolons per 1,000 words in 1775–1799, 1.8 in 1950–1974": the
-// medians of the first and last 25-year spans with enough books.
 // The first and last 25-year spans with enough books, for a measure.
 export const trendEnds = (books: BookNumbers[], key: MetricKey) => firstAndLast(trend(books, key, TIMELINE_FROM, TIMELINE_TO, 25, SPAN_MIN_BOOKS));
 
+// "10.1 semicolons per 1,000 words in 1775–1799, 1.8 in 1950–1974": the
+// medians of the first and last 25-year spans with enough books.
 export function trendSentence(books: BookNumbers[], key: MetricKey): string {
   const ends = trendEnds(books, key);
   if (!ends) return 'too few dated books to say';
@@ -470,8 +470,6 @@ export function careerAuthors(books: BookNumbers[]): Array<{ author: string; boo
     });
 }
 
-// Every career chart, for one measure, keyed by author. The measure's scale
-// is shared by all of them.
 // One author's career chart, or undefined when they haven't one. Every author's
 // chart shares the axis; only the one shown is drawn (all of them took a slow
 // phone 80 ms on every author or measure picked).

@@ -31,7 +31,7 @@ export default defineConfig({
     command: 'npm run site:serve',
     url: 'http://localhost:4597/',
     reuseExistingServer: false,
-    // The build analyzes every book on the shelf: about 2.5 minutes for 2000 on a laptop.
+    // The build reads every shelf book's marks and writes a page for each of about 8,800 books.
     timeout: 600_000,
   },
 });

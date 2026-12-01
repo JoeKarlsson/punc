@@ -1,5 +1,5 @@
 // Builds the static site into site-dist/ for GitHub Pages: bundles the browser
-// code, analyzes every shelf book (for the cards, sort data and share text),
+// code, reads every shelf book's marks (for the cards, sort data and share text),
 // writes one page per book, and wraps each page in the shared layout.
 // The shelf itself comes from site/scripts/fetch-books.mjs.
 import { build } from 'esbuild';

@@ -7,7 +7,7 @@
 // site/covers/<slug>.jpg, skipping files already on disk, deletes the files of
 // books that left the shelf, then writes site/catalog.json. Usually run by
 // site/scripts/update-shelf.mjs; on its own:
-//   node site/scripts/fetch-books.mjs [--top 2000]
+//   node site/scripts/fetch-books.mjs [--top 2500]
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';

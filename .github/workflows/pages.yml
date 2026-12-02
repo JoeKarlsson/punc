@@ -30,12 +30,11 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npm run site:build
+      # Writes indexnow-hashes.json into site-dist, so it runs before the artifact is made
       - name: Pages changed since the live deploy, for IndexNow
-        run: node site/scripts/indexnow-changed.mjs site-dist > "$RUNNER_TEMP/indexnow-urls.txt"
-      - uses: actions/upload-artifact@v7
+        uses: JoeKarlsson/.github/indexnow/changed@7efbc74c5aad78d4eb293b6f3d3f9f8bacd05e30
         with:
-          name: indexnow-urls
-          path: ${{ runner.temp }}/indexnow-urls.txt
+          site-dir: site-dist
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site-dist
@@ -51,19 +50,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
-      - uses: actions/download-artifact@v8
-        with:
-          name: indexnow-urls
-          path: ${{ runner.temp }}
-      # Bing and the other IndexNow engines recrawl just these pages. The key is
-      # public by design: IndexNow checks it against site/static/<key>.txt.
+      # The key is public by design: IndexNow checks it against site/static/<key>.txt
       - name: Send changed pages to IndexNow
-        env:
-          HOST: punc.joekarlsson.com
-          KEY: a204ccb8ddf27416b339cf45f42b5319
-        run: |
-          urls="$RUNNER_TEMP/indexnow-urls.txt"
-          if [ ! -s "$urls" ]; then echo "No pages changed"; exit 0; fi
-          jq -Rn --arg host "$HOST" --arg key "$KEY" '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: [inputs]}' < "$urls" \
-            | curl --fail-with-body --silent --show-error --retry 3 --retry-all-errors -H 'Content-Type: application/json; charset=utf-8' --data @- https://api.indexnow.org/indexnow
-          echo "Sent $(wc -l < "$urls") pages"
+        uses: JoeKarlsson/.github/indexnow/submit@7efbc74c5aad78d4eb293b6f3d3f9f8bacd05e30
+        with:
+          host: punc.joekarlsson.com
+          key: a204ccb8ddf27416b339cf45f42b5319
+          changed-only: 'true'

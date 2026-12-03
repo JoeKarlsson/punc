@@ -13,6 +13,7 @@ jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout code
@@ -51,6 +52,13 @@ jobs:
   e2e:
     name: Site browser tests
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Playwright's image has the browsers and their system packages, so the job
+    # skips apt, which once hung for 15 minutes installing them. Its version
+    # matches @playwright/test in package.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
 
     steps:
       - name: Checkout code
@@ -61,20 +69,13 @@ jobs:
           fetch-depth: 0
           filter: blob:none
 
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 'latest'
-          cache: 'npm'
-
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Chromium and WebKit
-        run: npx playwright install --with-deps chromium webkit
-
       - name: Run browser tests (desktop Chromium, iPhone WebKit)
         run: npm run test:e2e
+        env:
+          HOME: /root
 
       - name: Upload Playwright report on failure
         if: failure()
@@ -87,6 +88,7 @@ jobs:
   visual:
     name: Site screenshot comparisons
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     # The same image npm run test:visual:update makes the baselines in
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
@@ -117,6 +119,7 @@ jobs:
   lighthouse:
     name: Lighthouse (mobile) ${{ matrix.page }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     # One page per runner: 21 runs in one job took five minutes, the longest
     # job in CI. Each runner builds the site itself, which is faster than
     # passing the 545 MB build between jobs.
@@ -176,6 +179,7 @@ jobs:
   security:
     name: Security Audit
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout code

@@ -86,16 +86,19 @@ const bookCardPage = card => {
   .side { position: absolute; left: 470px; top: 58px; right: 60px; bottom: 50px; display: flex; flex-direction: column; }
   .book-title { max-width: none; font-size: 110px; line-height: 0.95; }
   .book-byline { align-self: flex-start; font-size: 28px; margin-top: 18px; }
-  .fingerprint-large { margin: auto 0 0; width: 470px; --fp-height: 90px; font-size: 30px; }
+  .fp-label { margin: auto 0 12px; font-family: var(--book); font-size: 24px; color: var(--muted); }
+  .fingerprint-large { margin: 0; width: 470px; --fp-height: 90px; font-size: 30px; }
   .wordmark { position: absolute; right: 60px; bottom: 44px; font-size: 64px; }
+  .url { position: absolute; right: 60px; top: 24px; margin: 0; font-family: var(--book); font-weight: 700; font-size: 24px; color: var(--paper); }
 </style></head><body>
 <ul class="shelf">${poster}</ul>
 <div class="side">
   <h1 class="book-title">${title}</h1>
   <p class="book-byline">${byline}</p>
+  <p class="fp-label">Each mark's share of its punctuation</p>
   ${fingerprint}
 </div>
-<span class="wordmark">Punc</span>
+<span class="wordmark">Punc</span><p class="url">punc.joekarlsson.com</p>
 <script type="module" src="assets/page.js"></script>
 </body></html>`;
   return { slug, html };

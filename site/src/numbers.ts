@@ -347,22 +347,38 @@ export function timelineSVG(books: BookNumbers[], key: MetricKey, genres: string
     ...axis.ticks.map(v => `<line class="chart-grid" x1="${L}" x2="${W - R}" y1="${r1(tickY(v))}" y2="${r1(tickY(v))}"/><text class="chart-tick" x="${L - 8}" y="${r1(tickY(v) + 5)}" text-anchor="end">${tickText(key, v)}</text>`),
     ...[1600, 1700, 1800, 1900, 2000].map(year => `<text class="chart-tick" x="${r1(timelineX(year))}" y="${H - 10}" text-anchor="middle">${year}</text>`),
   ].join('');
+  const at = (p: TrendPoint): [number, number] => [timelineX((p.from + p.to) / 2), y(p.value)];
   // Every book's line needs five books in a span, so the thin 1600s don't
   // swing it; a genre's needs three, or most genres would have no line.
   const line = (list: BookNumbers[], className: string, genre?: string) => {
-    const points = trend(list, key, TIMELINE_FROM, TIMELINE_TO, 25, genre ? 3 : 5).map(p => [timelineX((p.from + p.to) / 2), y(p.value)] as [number, number]);
-    return points.length > 1 ? `<path class="${className}"${genre ? ` data-genre="${escapeHTML(genre)}"` : ''} d="${linePath(points)}"/>` : '';
+    const spans = trend(list, key, TIMELINE_FROM, TIMELINE_TO, 25, genre ? 3 : 5);
+    if (spans.length < 2) return '';
+    if (genre) return `<path class="${className}" data-genre="${escapeHTML(genre)}" d="${linePath(spans.map(at))}"/>`;
+    // Faint wherever a span has fewer than SPAN_MIN_BOOKS books, the number the sentences need.
+    const runs: Array<{ thin: boolean; spans: TrendPoint[] }> = [];
+    for (let i = 1; i < spans.length; i++) {
+      const thin = spans[i - 1]!.books < SPAN_MIN_BOOKS || spans[i]!.books < SPAN_MIN_BOOKS;
+      const run = runs.at(-1);
+      if (run?.thin === thin) run.spans.push(spans[i]!);
+      else runs.push({ thin, spans: [spans[i - 1]!, spans[i]!] });
+    }
+    return runs.map(run => `<path class="${className}${run.thin ? ' chart-line-thin' : ''}" d="${linePath(run.spans.map(at))}"/>`).join('');
   };
+  // A line's name beside its first or last point: above it, or below where the top would cut it off.
+  const lineLabel = ([x, py]: [number, number], text: string, className: string, anchor: 'start' | 'end') =>
+    `<text class="chart-line-label ${className}" x="${r1(x)}" y="${r1(py - 12 < TIMELINE.T + 16 ? py + 26 : py - 12)}" text-anchor="${anchor}">${text}</text>`;
+  const allSpans = trend(dated, key, TIMELINE_FROM, TIMELINE_TO, 25, 5);
   const genreLines = genres.map(g => line(dated.filter(b => b.genres.includes(g)), 'chart-line chart-line-genre', g)).join('');
   // Sentence length also gets a dotted line counting ; and : as stops.
   const clauseLine = key === 'wps' ? line(asClauses(dated), 'chart-line chart-line-clause') : '';
   const modernPoints = trend(modern, key, MODERN_FROM, CHART_TO, MODERN_STEP, MODERN_MIN_BOOKS);
   const modernPath = linePath(modernPoints.map(p => [timelineX((p.from + p.to) / 2), y(p.value)]));
   // An ink outline keeps the pink line apart from the pink dots it crosses.
-  const modernLine = modernPoints.length > 1 ? `<path class="chart-line chart-line-modern-outline" d="${modernPath}"/><path class="chart-line chart-line-modern" d="${modernPath}"/>` : '';
+  const modernLine = modernPoints.length > 1 ? `<path class="chart-line chart-line-modern-outline" d="${modernPath}"/><path class="chart-line chart-line-modern" d="${modernPath}"/>${lineLabel(at(modernPoints.at(-1)!), 'Novels, by decade', 'chart-line-label-modern', 'end')}` : '';
+  const allLabel = allSpans.length > 1 ? lineLabel(at(allSpans[0]!), 'Every book, by 25 years', 'chart-line-label-all', 'start') : '';
   const modernLabel = modernLine ? `; the modern shelf, by decade: ${formatValue(key, modernPoints[0]!.value)} in the ${modernPoints[0]!.from}s, ${formatValue(key, modernPoints.at(-1)!.value)} in the ${modernPoints.at(-1)!.from}s` : '';
   const m = metric(key);
-  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHTML(`${m.label} over time, ${dated.length} books from ${TIMELINE_FROM} on: ${trendSentence(books, key)}${modernLabel}`)}">${grid}<g class="chart-dots" data-metric="${key}" data-max="${axis.max}"${modernLine ? ' data-modern=""' : ''}></g>${clauseLine}${line(dated, 'chart-line chart-line-all')}${modernLine}${genreLines}</svg>`;
+  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHTML(`${m.label} over time, ${dated.length} books from ${TIMELINE_FROM} on: ${trendSentence(books, key)}${modernLabel}`)}">${grid}<g class="chart-dots" data-metric="${key}" data-max="${axis.max}"${modernLine ? ' data-modern=""' : ''}></g>${clauseLine}${line(dated, 'chart-line chart-line-all')}${modernLine}${genreLines}${allLabel}</svg>`;
 }
 
 export function timelineDots(books: BookNumbers[], key: MetricKey, axisMax: number): string {

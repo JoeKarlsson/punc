@@ -208,7 +208,8 @@ export function mapSVG(points: MapPoint[], { labelled = [], highlight, root = ''
   const T = 30;
   const B = 70;
   const all = highlight ? [...points, highlight] : points;
-  const xAxis = niceAxis(Math.max(...all.map(b => b.pausesPerStop)) * 1.05);
+  // Up to ten steps across, so the axis ends near the furthest book rather than a step past it.
+  const xAxis = niceAxis(Math.max(...all.map(b => b.pausesPerStop)) * 1.05, 10);
   const yAxis = niceAxis(Math.max(...all.map(b => b.loudness * 100)) * 1.1);
   const x = (v: number) => L + (v / xAxis.max) * (W - L - R);
   const y = (v: number) => H - B - (v / yAxis.max) * (H - T - B);
@@ -243,7 +244,7 @@ export function mapSVG(points: MapPoint[], { labelled = [], highlight, root = ''
     const cx = x(b.pausesPerStop);
     const cy = y(b.loudness * 100);
     const tip = escapeHTML(tipFor(b));
-    dots.push(`<a href="${root}books/${b.slug}/" tabindex="-1" data-tip="${tip}" aria-label="${tip}"><circle class="map-hit" cx="${cx}" cy="${cy}" r="16"/><circle class="map-dot" cx="${cx}" cy="${cy}" r="7"/></a>`);
+    dots.push(`<a href="${root}books/${b.slug}/" tabindex="-1" data-tip="${tip}" aria-label="${tip}"><circle class="map-hit" cx="${cx}" cy="${cy}" r="16"/><circle class="map-dot" cx="${cx}" cy="${cy}" r="5"/></a>`);
     if (b.slug && picked.has(b.slug) && !highlight && labelFits(cx, cy, b.title)) labels.push(labelAt(cx, cy, b.title));
   }
   if (highlight) {

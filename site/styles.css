@@ -388,7 +388,7 @@ main {
 .scanner-tags text,
 .scanner-readout {
   font-family: ui-monospace, Menlo, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -409,7 +409,6 @@ main {
   background: var(--ink);
   border-top: 1px solid var(--surface-line);
   color: var(--muted);
-  font-size: 11px;
 }
 
 /* A phone wraps the filled readout onto a second line: hold room for it from
@@ -1403,13 +1402,14 @@ main {
 
 .map-dot {
   fill: var(--pink);
-  stroke: var(--ink);
-  stroke-width: 2;
+  /* design-ok: see-through, so a crowd of books reads as denser rather than one solid blob */
+  fill-opacity: 0.55;
 }
 
 .shelf-map a:hover .map-dot,
 .shelf-map a:focus-visible .map-dot {
   fill: var(--chalk);
+  fill-opacity: 1;
 }
 
 .shelf-map a:focus-visible {
@@ -1505,6 +1505,20 @@ main {
 
 .map-table td {
   font-variant-numeric: tabular-nums;
+}
+
+/* Numbers line up on their last digit; the book column stays put while the rest scrolls */
+.map-table td,
+.map-table thead th:not(:first-child) {
+  text-align: right;
+  padding-left: var(--space-3);
+}
+
+.map-table tbody th,
+.map-table thead th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--ink);
 }
 
 .counts {
@@ -2288,6 +2302,29 @@ code {
   stroke-width: 9;
 }
 
+.chart-line.chart-line-thin {
+  /* Dimmer than --muted, which the genre picker's dashed every-book line uses */
+  stroke: #555555;
+}
+
+.chart-line-label {
+  font-family: var(--book);
+  font-size: 15px;
+  paint-order: stroke;
+  stroke: var(--ink);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.chart-line-label-all {
+  fill: var(--paper);
+}
+
+.chart-line-label-modern {
+  fill: var(--pink);
+}
+
 .chart-line-clause {
   stroke: var(--paper);
   stroke-width: 2.5;
@@ -2295,6 +2332,7 @@ code {
 }
 
 .genre-picked .chart-line-clause,
+.genre-picked .chart-line-label-modern,
 .genre-picked .chart-line-modern,
 .genre-picked .chart-line-modern-outline {
   display: none;
@@ -2778,8 +2816,14 @@ code {
 
 @media (max-width: 720px) {
   /* The charts shrink to the screen; their labels shouldn't shrink as far */
-  .chart-tick {
+  .chart-tick,
+  .chart-axis,
+  .chart-line-label {
     font-size: 21px;
+  }
+
+  .map-tick {
+    font-size: 20px;
   }
 }
 

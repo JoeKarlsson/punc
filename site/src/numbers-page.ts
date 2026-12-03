@@ -13,7 +13,6 @@ import {
   compareHTML,
   modernTimelineDots,
   numbersTableRows,
-  popularityDots,
   timelineDots,
   type BookNumbers,
   type MetricKey,
@@ -118,13 +117,11 @@ async function drawBooks([shelf, modern]: [BookNumbers[], BookNumbers[]]): Promi
   findAuthor(shelf);
   const picked = picks.find(p => p.dataset['author'] === pickedAuthor);
   if (picked && picked !== picks[0]) pickAuthor(picked, shelf);
-  for (const group of document.querySelectorAll<SVGGElement>('#time .chart-dots, #popularity .chart-dots')) {
+  for (const group of document.querySelectorAll<SVGGElement>('#time .chart-dots')) {
     await yieldToBrowser();
     const key = group.dataset['metric'] as MetricKey;
     const max = Number(group.dataset['max']);
-    group.innerHTML = group.closest('#time')
-      ? timelineDots(shelf, key, max) + (group.dataset['modern'] === undefined ? '' : modernTimelineDots(modern, key, max))
-      : popularityDots(shelf, key, max);
+    group.innerHTML = timelineDots(shelf, key, max) + (group.dataset['modern'] === undefined ? '' : modernTimelineDots(modern, key, max));
     tooltips(group.closest<HTMLElement>('figure.chart')!);
   }
   showGenre();

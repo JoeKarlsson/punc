@@ -162,34 +162,6 @@ export function trend(books: Array<{ year: number | null } & Partial<Record<Metr
   return points;
 }
 
-// Spearman's rank correlation, ties given their average rank.
-export function spearman(xs: number[], ys: number[]): number {
-  const ranks = (values: number[]) => {
-    const order = values.map((v, i) => [v, i] as const).sort((a, b) => a[0] - b[0]);
-    const r = new Array<number>(values.length);
-    for (let i = 0; i < order.length; ) {
-      let j = i;
-      while (j + 1 < order.length && order[j + 1]![0] === order[i]![0]) j++;
-      for (let k = i; k <= j; k++) r[order[k]![1]] = (i + j) / 2;
-      i = j + 1;
-    }
-    return r;
-  };
-  const rx = ranks(xs);
-  const ry = ranks(ys);
-  const mx = mean(rx);
-  const my = mean(ry);
-  let num = 0;
-  let dx = 0;
-  let dy = 0;
-  for (let i = 0; i < rx.length; i++) {
-    num += (rx[i]! - mx) * (ry[i]! - my);
-    dx += (rx[i]! - mx) ** 2;
-    dy += (ry[i]! - my) ** 2;
-  }
-  return dx && dy ? num / Math.sqrt(dx * dy) : 0;
-}
-
 // How different two fingerprints are, from 0 (the same) to 1 (no mark in
 // common): the Hellinger distance between the two sets of shares.
 export function fingerprintDistance(a: number[], b: number[]): number {
@@ -504,41 +476,6 @@ function careerSVG(authorBooks: BookNumbers[], shelf: BookNumbers[], key: Metric
   return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHTML(`${dated[0]!.author}'s books from ${first} to ${last}, ${metric(key).label.toLowerCase()} against the shelf at the time`)}">${years}${ticks}<path class="chart-line chart-line-shelf" d="${linePath(around)}"/><path class="chart-line chart-line-author" d="${linePath(own)}"/>${dots}</svg>`;
 }
 
-// A scatter of download rank (most downloaded on the left) against a measure.
-export function popularitySVG(books: BookNumbers[], key: MetricKey): string {
-  const { W, H, L, R } = POPULARITY;
-  const ranked = books.filter(b => b.rank !== null);
-  const x = rankX(ranked);
-  const axis = axisFor(ranked.map(b => b[key]), key);
-  const tickY = (v: number) => valueY(POPULARITY, key, axis.max)(key === 'dialogue' ? v / 100 : v);
-  const grid = [
-    ...axis.ticks.map(v => `<line class="chart-grid" x1="${L}" x2="${W - R}" y1="${r1(tickY(v))}" y2="${r1(tickY(v))}"/><text class="chart-tick" x="${L - 10}" y="${r1(tickY(v) + 5)}" text-anchor="end">${tickText(key, v)}</text>`),
-    ...rankTicks(ranked.length).map(r => `<text class="chart-tick" x="${r1(x(r))}" y="${H - 22}" text-anchor="middle">${r}</text>`),
-  ].join('');
-  const label = `<text class="chart-axis" x="${(L + W - R) / 2}" y="${H - 2}" text-anchor="middle">download rank, most read on the left</text>`;
-  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHTML(`Download rank against ${metric(key).unit}`)}">${grid}${label}<g class="chart-dots" data-metric="${key}" data-max="${axis.max}"></g></svg>`;
-}
-
-// 1 and every step up to the last rank: steps of 100, 200 or 400 as the shelf grows.
-const rankTicks = (count: number) => {
-  const step = count > 1000 ? 400 : count > 500 ? 200 : 100;
-  return [1, ...Array.from({ length: Math.floor(count / step) }, (_, i) => (i + 1) * step)];
-};
-
-const POPULARITY = { W: 1000, H: 360, L: 60, R: 20, T: 16, B: 50 };
-const rankX = (ranked: BookNumbers[]) => {
-  const maxRank = Math.max(...ranked.map(b => b.rank!));
-  return (rank: number) => POPULARITY.L + ((rank - 1) / (maxRank - 1)) * (POPULARITY.W - POPULARITY.L - POPULARITY.R);
-};
-
-// The scatter's dots, drawn in the browser like timelineDots.
-export function popularityDots(books: BookNumbers[], key: MetricKey, axisMax: number): string {
-  const ranked = books.filter(b => b.rank !== null);
-  const x = rankX(ranked);
-  const y = valueY(POPULARITY, key, axisMax);
-  return ranked.map(b => `<circle class="chart-dot" cx="${r1(x(b.rank!))}" cy="${r1(y(b[key]))}" r="5" data-tip="${escapeHTML(`#${b.rank} ${bookTip(b, key)}`)}"/>`).join('');
-}
-
 // The measures in the table of every book's numbers, after the year.
 export const TABLE_METRICS: MetricKey[] = ['semicolon', 'comma', 'colon', 'exclaim', 'question', 'wps', 'dialogue'];
 
@@ -547,21 +484,6 @@ export function numbersTableRows(books: BookNumbers[]): string {
   return books
     .map(b => `<tr><th scope="row"><a href="books/${b.slug}/">${escapeHTML(b.title)}</a>, ${escapeHTML(b.author)}</th><td>${escapeHTML(b.yearLabel ?? '')}</td>${TABLE_METRICS.map(key => `<td>${formatValue(key, b[key])}</td>`).join('')}${Number.isNaN(b.pausesPerStop) ? '<td>–</td><td>–</td>' : `<td>${b.pausesPerStop.toFixed(1)}</td><td>${(b.loudness * 100).toFixed(1)}%</td>`}</tr>`)
     .join('');
-}
-
-// The median of a measure in the `count` most downloaded books (rank 1 is the
-// most downloaded) and in the `count` least downloaded.
-export function rankEndMedians(ranked: BookNumbers[], key: MetricKey, count: number): [number, number] {
-  const byRank = [...ranked].sort((a, b) => a.rank! - b.rank!);
-  return [median(byRank.slice(0, count).map(b => b[key])), median(byRank.slice(-count).map(b => b[key]))];
-}
-
-// Plain words for a rank correlation.
-export function correlationWords(rho: number): string {
-  const size = Math.abs(rho);
-  if (size < 0.1) return 'no real link';
-  const strength = size < 0.3 ? 'a weak' : size < 0.5 ? 'a moderate' : 'a strong';
-  return `${strength} link`;
 }
 
 // The "what comes next" grid as a table: rows are the mark before, columns

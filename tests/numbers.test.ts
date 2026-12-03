@@ -6,9 +6,7 @@ import {
   guessAuthors,
   hitRateWithout,
   nextMarkShares,
-  rankEndMedians,
   shrinkingSentence,
-  spearman,
   touchingClusters,
   trend,
   type BookNumbers,
@@ -19,12 +17,6 @@ const book = (over: Partial<BookNumbers>): BookNumbers =>
   ({ slug: 's', title: 'T', author: 'A', year: null, yearLabel: null, genres: [], rank: null, words: 0, shares: TRACKED_MARKS.map(() => 0.1), semicolon: 0, comma: 0, colon: 0, dash: 0, exclaim: 0, question: 0, marks: 0, wps: 0, dialogue: 0, ...over }) as BookNumbers;
 
 describe('numbers page measures', () => {
-  test('rankEndMedians puts the most downloaded books (rank 1 up) first', () => {
-    // Listed out of rank order, so a sort that runs the wrong way flips the pair.
-    const ranked = [book({ rank: 3, question: 1 }), book({ rank: 1, question: 9 }), book({ rank: 4, question: 2 }), book({ rank: 2, question: 7 })];
-    expect(rankEndMedians(ranked, 'question', 2)).toEqual([8, 1.5]);
-  });
-
   test('countDashes counts a run once and leaves out rules', () => {
     expect(countDashes('well-known -- then - and ---- and ------------')).toBe(3);
   });
@@ -54,12 +46,6 @@ describe('numbers page measures', () => {
     expect(grid[at(',')]![at('.')]).toBeCloseTo(2 / 3);
     expect(grid[at(',')]![at(',')]).toBeCloseTo(1 / 3);
     expect(grid[at(';')]!.every(v => v === 0)).toBe(true);
-  });
-
-  test('spearman is 1 for the same order, -1 for the reverse, and handles ties', () => {
-    expect(spearman([1, 2, 3, 4], [10, 20, 30, 40])).toBeCloseTo(1);
-    expect(spearman([1, 2, 3, 4], [4, 3, 2, 1])).toBeCloseTo(-1);
-    expect(spearman([1, 1, 1], [1, 2, 3])).toBe(0);
   });
 
   test('fingerprintDistance runs from 0 (same) to 1 (nothing shared)', () => {

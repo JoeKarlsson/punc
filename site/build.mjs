@@ -615,17 +615,6 @@ const clusterItems = [...clusters]
   .map(([cluster, { count, books: inBooks }]) => `      <li><span class="cluster-marks">${escapeHTML(cluster)}</span><span class="cluster-count">${fmt(count)} times, in ${inBooks} books</span></li>`)
   .join('\n');
 
-const ranked = shelfNumbers.filter(b => b.rank !== null);
-const links = N.METRICS.map(({ key, label }) => ({ key, label, rho: N.spearman(ranked.map(b => b.rank), ranked.map(b => b[key])) }));
-const strongest = [...links].sort((a, b) => Math.abs(b.rho) - Math.abs(a.rho))[0];
-const popularityClaim = Math.abs(strongest.rho) < 0.1 ? 'Popular books punctuate like the rest.' : Math.abs(strongest.rho) < 0.3 ? 'Popular books punctuate almost like the rest.' : 'Popular books punctuate a little differently.';
-// A real minus sign, not a hyphen
-const signed = n => n.toFixed(2).replace('-', '−');
-// Which way the link runs, in the books' own numbers.
-const [topMedian, bottomMedian] = N.rankEndMedians(ranked, strongest.key, 500);
-const popularity = `Across the ${fmt(ranked.length)} ranked books, the closest link between download rank and any measure is for ${strongest.label.toLowerCase()}: the 500 most downloaded books have ${topMedian > bottomMedian ? 'more' : 'fewer'}, a median of ${N.describeValue(strongest.key, topMedian)} against ${N.formatValue(strongest.key, bottomMedian)} for the 500 least downloaded. That's a rank correlation of ${signed(strongest.rho)}, where 0 is no link and 1 or −1 a perfect one.`;
-const rankLinks = links.map(({ label, rho }) => `      <li>${label}: ${N.correlationWords(rho)} (${signed(rho)})</li>`).join('\n');
-
 const recordBooks = shelfNumbers.filter(b => b.words >= 2000);
 // Modern books hold only the records their counts get right (MODERN_TIMELINE_METRICS):
 // not exclamation marks or colons (rough), dialogue (it needs the text),
@@ -704,8 +693,6 @@ const fill = {
   topAuthorRate: `${((authors[0].books.length / guesses.length) * 100).toFixed(1)}%`,
   timelineBooks: fmt(shelfNumbers.filter(b => b.year !== null && b.year >= N.TIMELINE_FROM && b.year < N.TIMELINE_TO).length),
   undated: fmt(shelfNumbers.filter(b => b.year === null).length),
-  popularity: escapeHTML(popularity),
-  popularityClaim,
   fetched: fetchedText,
   ...tiles,
 };
@@ -724,8 +711,6 @@ const numbersBody = (await fragment('numbers.html'))
   .replace('<!--TWINS-->', twinItems)
   .replace('<!--NEXTGRID-->', N.nextMarkTableHTML(nextGrid))
   .replace('<!--CLUSTERS-->', clusterItems)
-  .replace('<!--POPULARITY-->', N.popularitySVG(shelfNumbers, 'wps'))
-  .replace('<!--RANKLINKS-->', rankLinks)
   .replace('<!--RECORDS-->', records)
   // The map is drawn in the browser from numbers.json, with these labelled.
   .replace('<!--MAPLABELS-->', mapLabels.join(' '))

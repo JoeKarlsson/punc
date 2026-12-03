@@ -2740,11 +2740,6 @@ code {
   color: var(--muted);
 }
 
-.rank-links {
-  margin: var(--space-4) 0 0;
-  padding-left: 1.2em;
-}
-
 .records {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -2818,7 +2813,6 @@ code {
 #compare { --section-height: 740px; }
 #twins { --section-height: 1560px; }
 #grammar { --section-height: 680px; }
-#popularity { --section-height: 770px; }
 #records { --section-height: 1550px; }
 #map { --section-height: 560px; }
 
@@ -2829,7 +2823,6 @@ code {
   #compare { --section-height: 1130px; }
   #twins { --section-height: 1590px; }
   #grammar { --section-height: 1980px; }
-  #popularity { --section-height: 1020px; }
   #records { --section-height: 2960px; }
   #map { --section-height: 790px; }
 }

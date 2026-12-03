@@ -2,6 +2,10 @@
 
 Joe's verdicts on Punc's design and data, newest first. Read before changing what they cover.
 
+## 2026-12-03: no Popularity section on the numbers page
+
+- **The numbers page drops Popularity** (download rank against the measures). Joe: "we basically compare it and we're like, oh, there's nothing here. It feels like a waste of space." The closest link was a rank correlation of −0.17, for question marks.
+
 ## 2026-12-03: the site deploys only after CI passes
 
 - **A push to main goes live only when every CI check passes** (tests, browser tests, screenshots, Lighthouse, dependency audit, workflow lint). The Pages build runs alongside the checks, so a deploy takes about as long as CI, about 3.5 minutes. Before, Pages shipped every push even when tests failed.

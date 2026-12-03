@@ -683,7 +683,13 @@ test('every built page has complete metadata, and every internal link and asset 
   walk(OUT);
   expect(pages.length).toBeGreaterThan(catalog.length);
 
-  const missing: string[] = [];
+  // One expect per page per rule would be about 130,000 expects, which took
+  // Playwright minutes to record, so each rule a page breaks becomes a line in
+  // problems and the list is checked once.
+  const problems: string[] = [];
+  const check = (ok: unknown, problem: string) => {
+    if (!ok) problems.push(problem);
+  };
   const indexable: Array<{ url: string; title: string; description: string }> = [];
   for (const file of pages) {
     const html = readFileSync(file, 'utf8');
@@ -691,45 +697,45 @@ test('every built page has complete metadata, and every internal link and asset 
     // A moved page (map.html) only forwards to where it went, out of search.
     const forward = head.match(/<meta http-equiv="refresh" content="0; url=([^"#]+)/)?.[1];
     if (forward) {
-      expect(head, file).toContain('<meta name="robots" content="noindex">');
-      expect(existsSync(join(OUT, forward)), `${file} forwards to ${forward}`).toBeTruthy();
+      check(head.includes('<meta name="robots" content="noindex">'), `${file} forwards but isn't noindex`);
+      check(existsSync(join(OUT, forward)), `${file} forwards to ${forward}`);
       continue;
     }
     const notFound = file.endsWith('404.html');
     const where = file.slice(OUT.length + 1);
     // The CSP comes straight after charset and viewport, so it covers everything else.
-    expect(head, where).toMatch(/^<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport"[^>]*>\n<meta http-equiv="Content-Security-Policy"/);
-    expect(head, where).toMatch(/<title>[^<]+<\/title>/);
-    expect(head, where).toMatch(/<meta name="description" content="[^"]{20,}">/);
-    expect(head, where).toContain('<meta name="color-scheme" content="only dark">');
-    expect(head, where).toContain('<meta name="darkreader-lock">');
-    expect(head, where).toContain('<meta name="referrer" content="strict-origin-when-cross-origin">');
+    check(/^<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport"[^>]*>\n<meta http-equiv="Content-Security-Policy"/.test(head), `${where} head doesn't open with charset, viewport, CSP`);
+    const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
+    check(title, `${where} title`);
+    check(/<meta name="description" content="[^"]{20,}">/.test(head), `${where} description under 20 characters`);
+    for (const tag of ['<meta name="color-scheme" content="only dark">', '<meta name="darkreader-lock">', '<meta name="referrer" content="strict-origin-when-cross-origin">']) {
+      check(head.includes(tag), `${where} lacks ${tag}`);
+    }
     // Exactly one h1 in the HTML itself, before any script runs; the front
     // page's h1 is a ransom note of separate words.
     const h1s = [...html.matchAll(/<h1([^>]*)>([\s\S]*?)<\/h1>/g)];
-    expect(h1s.length, `${where} h1 count`).toBe(1);
-    expect(h1s[0]![1]!.match(/aria-label="([^"]+)"/)?.[1] ?? h1s[0]![2]!.replace(/<[^>]+>/g, '').trim(), `${where} h1`).toBeTruthy();
+    check(h1s.length === 1, `${where} has ${h1s.length} h1s`);
+    if (h1s[0]) check(h1s[0][1]!.match(/aria-label="([^"]+)"/)?.[1] ?? h1s[0][2]!.replace(/<[^>]+>/g, '').trim(), `${where} h1 is empty`);
     // Counted as a reader sees it: &quot; is one character, not six.
-    const description = head.match(/<meta name="description" content="([^"]*)">/)![1]!.replace(/&(?:quot|amp|lt|gt|#39);/g, 'x');
-    expect(description.length, `${where} description length`).toBeLessThanOrEqual(160);
-    expect(html, `${where} loads nothing over http`).not.toMatch(/(?:src|href)="http:/);
+    const description = (head.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? '').replace(/&(?:quot|amp|lt|gt|#39);/g, 'x');
+    check(description.length <= 160, `${where} description is ${description.length} characters`);
+    check(!/(?:src|href)="http:/.test(html), `${where} loads something over http`);
     if (!notFound) {
       const canonical = head.match(/<link rel="canonical" href="(https:\/\/punc\.joekarlsson\.com\/[^"]*)">/)?.[1];
-      expect(canonical, `${where} canonical`).toBeTruthy();
-      indexable.push({ url: canonical!, title: head.match(/<title>([^<]+)<\/title>/)![1]!, description });
+      check(canonical, `${where} canonical`);
+      if (canonical && title) indexable.push({ url: canonical, title, description });
       const image = head.match(/<meta property="og:image" content="https:\/\/punc\.joekarlsson\.com\/([^"]+)">/)?.[1];
-      expect(image && existsSync(join(OUT, image)), `${where} og:image`).toBeTruthy();
+      check(image && existsSync(join(OUT, image)), `${where} og:image`);
     }
     const base = notFound ? OUT : dirname(file);
     for (const [, target] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (/^(https?:|mailto:|#|data:|blob:)/.test(target!) || target === '/') continue;
       const clean = target!.replace(/[?#].*$/, '');
       const resolved = normalize(join(base, clean));
-      const exists = existsSync(resolved) && (!clean.endsWith('/') || existsSync(join(resolved, 'index.html')));
-      if (!exists) missing.push(`${where} -> ${target}`);
+      check(existsSync(resolved) && (!clean.endsWith('/') || existsSync(join(resolved, 'index.html'))), `${where} -> ${target}`);
     }
   }
-  expect([...new Set(missing)]).toEqual([]);
+  expect([...new Set(problems)]).toEqual([]);
 
   // No two indexable pages share a title or description, and the sitemap
   // lists exactly the indexable pages.

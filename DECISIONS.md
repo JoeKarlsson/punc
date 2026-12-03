@@ -2,6 +2,10 @@
 
 Joe's verdicts on Punc's design and data, newest first. Read before changing what they cover.
 
+## 2026-12-03: the site deploys only after CI passes
+
+- **A push to main goes live only when every CI check passes** (tests, browser tests, screenshots, Lighthouse, audit). The Pages build runs alongside the checks, so a deploy takes about as long as CI, about 3.5 minutes. Before, Pages shipped every push even when tests failed.
+
 ## 2026-11-27: a "Pick a book" row on the front page (option A)
 
 - **Six of the most-read books sit right under the headline**, with a link to all of them on the shelf below; the scanner follows. Phones show four (two rows) so the scanner is still a scroll away. Chosen over buttons in the headline (B) and a button at the end of the scanner (C). Why: the shelf started below the fold on desktop and phone, and 10% of front-page visits opened a book (39 to 4, Oct 28 to Nov 26).

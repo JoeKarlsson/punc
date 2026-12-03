@@ -497,7 +497,8 @@ for (const book of books) {
 
 // Modern book pages: counts only, so no reader.js (site/src/modern-page.ts).
 // The modern shelf is novels, so it's set against the Gutenberg novels, not every book.
-const modernContext = { modernMedians: modernMedians(modernShelfNumbers), gutenbergMedians: N.shelfMedians(shelfNumbers.filter(b => b.genres.includes('Novels'))) };
+const novels = shelfNumbers.filter(b => b.genres.includes('Novels'));
+const modernContext = { modernMedians: modernMedians(modernShelfNumbers), gutenbergMedians: N.shelfMedians(novels) };
 const byAuthor = new Map();
 for (const b of [...books.map(g => ({ slug: g.slug, title: g.title, author: g.author, year: g.publishedSort })), ...modern]) {
   byAuthor.set(b.author, [...(byAuthor.get(b.author) ?? []), b]);
@@ -548,7 +549,6 @@ const timelineMetrics = ['semicolon', 'comma', 'wps', 'question', 'exclaim', 'di
 const MODERN_TIMELINE_METRICS = ['semicolon', 'comma', 'wps', 'question'];
 // Novels alone beside every book: the early spans are mostly philosophy and
 // history, so a change across the whole shelf can be a change in its mix.
-const novels = shelfNumbers.filter(b => b.genres.includes('Novels'));
 const timelines = timelineMetrics
   .map(key => `      <figure class="chart">
         <figcaption><strong>${N.metric(key).label}</strong>: ${escapeHTML(N.trendSentence(shelfNumbers, key))}. Novels alone: ${escapeHTML(N.trendSentence(novels, key, false))}${key === 'wps' ? '. Dotted: counting ; and : as stops too' : ''}</figcaption>
@@ -621,17 +621,15 @@ const strongest = [...links].sort((a, b) => Math.abs(b.rho) - Math.abs(a.rho))[0
 const popularityClaim = Math.abs(strongest.rho) < 0.1 ? 'Popular books punctuate like the rest.' : Math.abs(strongest.rho) < 0.3 ? 'Popular books punctuate almost like the rest.' : 'Popular books punctuate a little differently.';
 // A real minus sign, not a hyphen
 const signed = n => n.toFixed(2).replace('-', '−');
-// Which way the link runs, in the books' own numbers: rank 1 is the most downloaded.
-const byRankOrder = [...ranked].sort((a, b) => a.rank - b.rank);
-const [topMedian, bottomMedian] = [byRankOrder.slice(0, 500), byRankOrder.slice(-500)].map(list => N.median(list.map(b => b[strongest.key])));
+// Which way the link runs, in the books' own numbers.
+const [topMedian, bottomMedian] = N.rankEndMedians(ranked, strongest.key, 500);
 const popularity = `Across the ${fmt(ranked.length)} ranked books, the closest link between download rank and any measure is for ${strongest.label.toLowerCase()}: the 500 most downloaded books have ${topMedian > bottomMedian ? 'more' : 'fewer'}, a median of ${N.describeValue(strongest.key, topMedian)} against ${N.formatValue(strongest.key, bottomMedian)} for the 500 least downloaded. That's a rank correlation of ${signed(strongest.rho)}, where 0 is no link and 1 or −1 a perfect one.`;
 const rankLinks = links.map(({ label, rho }) => `      <li>${label}: ${N.correlationWords(rho)} (${signed(rho)})</li>`).join('\n');
 
 const recordBooks = shelfNumbers.filter(b => b.words >= 2000);
-// Modern books can hold the records their counts get right (MODERN_TIMELINE_METRICS's
-// list): not exclamation marks or colons (rough), dialogue (it needs the text),
+// Modern books hold only the records their counts get right (MODERN_TIMELINE_METRICS):
+// not exclamation marks or colons (rough), dialogue (it needs the text),
 // dashes (a fifth high) or all marks (only the ten tracked ones).
-const MODERN_RECORD_METRICS = ['semicolon', 'comma', 'question', 'wps'];
 const modernSlugs = new Set(modern.map(b => b.slug));
 const recordList = [
   ['Most semicolons', 'semicolon', -1],
@@ -648,7 +646,7 @@ const recordList = [
 const records = recordList
   .map(([heading, key, order]) => {
     // One book per author, or the volumes of one collected works fill a list.
-    const candidates = MODERN_RECORD_METRICS.includes(key) ? [...recordBooks, ...modernShelfNumbers] : recordBooks;
+    const candidates = MODERN_TIMELINE_METRICS.includes(key) ? [...recordBooks, ...modernShelfNumbers] : recordBooks;
     const top = [...candidates].sort((a, b) => order * (a[key] - b[key])).filter((b, i, all) => all.findIndex(o => o.author === b.author) === i).slice(0, 3);
     return `      <div class="record"><h3 class="record-name">${heading}</h3><ol>${top.map(b => `<li><a href="books/${b.slug}/">${escapeHTML(b.title)}</a>, ${escapeHTML(b.author)}: ${escapeHTML(N.describeValue(key, b[key]))}${modernSlugs.has(b.slug) ? ' (counted from HathiTrust)' : ''}</li>`).join('')}</ol></div>`;
   })

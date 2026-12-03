@@ -549,6 +549,13 @@ export function numbersTableRows(books: BookNumbers[]): string {
     .join('');
 }
 
+// The median of a measure in the `count` most downloaded books (rank 1 is the
+// most downloaded) and in the `count` least downloaded.
+export function rankEndMedians(ranked: BookNumbers[], key: MetricKey, count: number): [number, number] {
+  const byRank = [...ranked].sort((a, b) => a.rank! - b.rank!);
+  return [median(byRank.slice(0, count).map(b => b[key])), median(byRank.slice(-count).map(b => b[key]))];
+}
+
 // Plain words for a rank correlation.
 export function correlationWords(rho: number): string {
   const size = Math.abs(rho);

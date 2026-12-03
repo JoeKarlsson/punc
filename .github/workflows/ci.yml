@@ -200,6 +200,28 @@ jobs:
       - name: Audit all dependencies
         run: npm audit --audit-level=moderate
 
+  workflows:
+    name: Workflow lint and security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Lint workflows (actionlint)
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12 -color
+
+      # Fails on any finding rather than sending them to code scanning.
+      - name: Audit workflows (zizmor)
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.33.1
+          advanced-security: false
+          annotations: true
+
   # Builds alongside the tests; only the deploy below waits for them.
   pages-build:
     name: Build the site for Pages
@@ -234,7 +256,7 @@ jobs:
   # Nothing goes live unless every check above passed.
   pages-deploy:
     name: Deploy to Pages
-    needs: [test, e2e, visual, lighthouse, security, pages-build]
+    needs: [test, e2e, visual, lighthouse, security, workflows, pages-build]
     concurrency:
       group: pages
       cancel-in-progress: true

@@ -4,7 +4,7 @@ Joe's verdicts on Punc's design and data, newest first. Read before changing wha
 
 ## 2026-12-03: the site deploys only after CI passes
 
-- **A push to main goes live only when every CI check passes** (tests, browser tests, screenshots, Lighthouse, audit). The Pages build runs alongside the checks, so a deploy takes about as long as CI, about 3.5 minutes. Before, Pages shipped every push even when tests failed.
+- **A push to main goes live only when every CI check passes** (tests, browser tests, screenshots, Lighthouse, dependency audit, workflow lint). The Pages build runs alongside the checks, so a deploy takes about as long as CI, about 3.5 minutes. Before, Pages shipped every push even when tests failed.
 
 ## 2026-11-27: a "Pick a book" row on the front page (option A)
 

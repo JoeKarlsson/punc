@@ -110,8 +110,22 @@ jobs:
           retention-days: 7
 
   lighthouse:
-    name: Lighthouse (mobile)
+    name: Lighthouse (mobile) ${{ matrix.page }}
     runs-on: ubuntu-latest
+    # One page per runner: 21 runs in one job took five minutes, the longest
+    # job in CI. Each runner builds the site itself, which is faster than
+    # passing the 545 MB build between jobs.
+    strategy:
+      fail-fast: false
+      matrix:
+        page:
+          - index.html
+          - books/frankenstein/index.html
+          - books/nineteen-eighty-four/index.html
+          - numbers.html
+          - read.html
+          - about.html
+          - books/index.html
 
     steps:
       - name: Checkout code
@@ -131,14 +145,24 @@ jobs:
 
       # Three runs per page, judged on the median (lighthouserc.json): one run
       # on a shared runner swings by a tenth or more.
+      # --collect.url replaces lighthouserc.json's list; the assertions there still apply by URL.
       - name: Run Lighthouse CI
-        run: npx --yes @lhci/cli@0.15.1 autorun
+        run: npx --yes @lhci/cli@0.15.1 autorun --collect.url="http://localhost/$PAGE"
+        env:
+          PAGE: ${{ matrix.page }}
+
+      - name: Name the reports after the page
+        if: always()
+        id: report
+        run: echo "name=lighthouse-$(echo "$PAGE" | tr '/.' '--')" >> "$GITHUB_OUTPUT"
+        env:
+          PAGE: ${{ matrix.page }}
 
       - name: Keep the Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: lighthouse-reports
+          name: ${{ steps.report.outputs.name }}
           path: .lighthouseci/
           include-hidden-files: true
 

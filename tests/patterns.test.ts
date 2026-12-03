@@ -1,4 +1,4 @@
-import { fingerprintHTML, mapSVG, markShares, marksThroughBook, niceAxis, shelfPosition, throughBookHTML, TRACKED_MARKS } from '../site/src/patterns';
+import { fingerprintHTML, mapSVG, markCounts, markShares, marksThroughBook, niceAxis, shelfPosition, throughBookHTML, TRACKED_MARKS } from '../site/src/patterns';
 
 const marks = (s: string) => [...s];
 
@@ -30,7 +30,7 @@ describe('punctuation markup', () => {
     const html = fingerprintHTML(markShares(marks(',,.')));
     expect(html.match(/class="fp-slot"/g)).toHaveLength(10);
     expect(html).toContain('<span class="fp-bar" style="height:0.0%"></span><span class="fp-mark">;</span>');
-    expect(html).toContain('aria-label="Punctuation fingerprint: comma 67%, period 33%');
+    expect(html).toContain('aria-label="Punctuation fingerprint: comma 66.7%, period 33.3%');
   });
 
   test('a fingerprint uses one scale for every book', () => {
@@ -38,10 +38,12 @@ describe('punctuation markup', () => {
     expect(half).toContain('<span class="fp-bar" style="height:100.0%">');
   });
 
-  test('through-book rows skip marks the book never uses', () => {
-    const html = throughBookHTML(marksThroughBook(marks(',.,.,.,.,.')));
+  test('through-book rows skip marks the book uses fewer than 20 times', () => {
+    const book = marks(',.'.repeat(20) + '!');
+    const html = throughBookHTML(marksThroughBook(book), markCounts(book));
     expect(html.match(/<li>/g)).toHaveLength(2);
-    expect(html).toContain('peaks at 100%');
+    expect(html).not.toContain('exclamation mark');
+    expect(html).toMatch(/peaks at \d+\.\d%/);
     expect(html).toContain('How far through the book');
     expect(html.match(/class="tb-tick"/g)).toHaveLength(5);
   });

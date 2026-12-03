@@ -121,20 +121,20 @@ export function modernPageHTML(book: ModernBook, context: ModernPageContext): st
       <div><dt>words a sentence</dt><dd id="stat-wps">${value(book.wps)}</dd></div>
       <div><dt>most used mark</dt><dd id="stat-top" class="serif-mark">${escapeHTML(modernTopMark(book))}</dd></div>
     </dl>
-    <div id="book-fingerprint" class="book-fingerprint">${fingerprintHTML(modernShares(book), 'fingerprint fingerprint-large')}<p class="fp-caption">Its punctuation fingerprint: each mark's share, on the same scale as every book on the shelf.</p>
+    <div id="book-fingerprint" class="book-fingerprint">${fingerprintHTML(modernShares(book), 'fingerprint fingerprint-large')}<p class="fp-caption">Its punctuation fingerprint: each mark's share, on the same square-root scale as every book on the shelf, so small marks still show.</p>
     <p class="modern-note">Counted from <a href="${HATHITRUST_DATASET}">HathiTrust's page-by-page counts</a> of the ${book.edition} edition, without the text, so there's no score, spiral or pages view. Dashes and hyphens come out about a fifth higher than in a Gutenberg text of the same book.</p></div>
   </header>
 
   <section class="book-author" aria-labelledby="modern-numbers-heading">
     <h2 id="modern-numbers-heading" class="view-heading">Against both shelves</h2>
-    <div class="numbers-table-wrap"><table class="compare-table"><caption>Marks per 1,000 words, except words per sentence. The modern shelf is novels first published 1930–2009; the Gutenberg shelf is older books.</caption><thead><tr><td></td><th scope="col">This book</th><th scope="col">Modern median</th><th scope="col">Gutenberg median</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="numbers-table-wrap"><table class="compare-table"><caption>Marks per 1,000 words, except words per sentence. The modern shelf is novels first published 1930–2009; the Gutenberg column is the older novels on the Gutenberg shelf.</caption><thead><tr><td></td><th scope="col">This book</th><th scope="col">Modern median</th><th scope="col">Gutenberg novels' median</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${others ? `<h3 class="author-name">More by ${escapeHTML(book.author)}</h3><ul class="modern-others">${others}</ul>` : ''}
   </section>
 
   <section class="view">
     <h2 class="view-heading">Through the book</h2>
-    <p class="view-note">How often each mark turns up as the book goes on, from the first page on the left to the last on the right. Each bar is a tenth of the pages, and each row is scaled to its own peak.</p>
-    <div id="through-book">${throughBookHTML(modernThroughBook(book))}</div>
+    <p class="view-note">How often each mark turns up as the book goes on, from the first page on the left to the last on the right. Each bar is a tenth of the pages, and each row is scaled to its own peak. Marks used fewer than 20 times are left out.</p>
+    <div id="through-book">${throughBookHTML(modernThroughBook(book), book.counts)}</div>
     <h2 class="view-heading">Every mark counted</h2>
     <ol id="counts" class="counts">${countsHTML(counts)}</ol>
   </section>

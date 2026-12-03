@@ -31,7 +31,7 @@ await build({
 // The browser's own code, bundled for Node so the pages match what it draws.
 const analyzerPath = join(tmpdir(), `punc-site-analyze-${process.pid}.mjs`);
 await build({ entryPoints: [join(SITE, 'src/node-entry.ts')], bundle: true, platform: 'node', format: 'esm', outfile: analyzerPath });
-const { bookPageTitle, booksIndexHTML, cardHTML, perMille, toColumns, countsHTML, fingerprintHTML, markShares, marksThroughBook, modernMarkCount, modernMedians, modernNumbers, modernPageHTML, modernShares, numbers: N, TRACKED_MARKS, shelfPosition, SHELF_PAGE_SIZE, throughBookHTML } = await import(pathToFileURL(analyzerPath).href);
+const { bookPageTitle, booksIndexHTML, cardHTML, perMille, toColumns, countsHTML, fingerprintHTML, markCounts, markShares, marksThroughBook, modernMarkCount, modernMedians, modernNumbers, modernPageHTML, modernShares, numbers: N, TRACKED_MARKS, shelfPosition, SHELF_PAGE_SIZE, throughBookHTML } = await import(pathToFileURL(analyzerPath).href);
 await rm(analyzerPath);
 
 // GitHub Pages can't send headers, so the policy rides in a meta tag, first in
@@ -136,7 +136,7 @@ for (const meta of catalog) {
     topMark: book.counts[0]?.[0] ?? '',
     // Written into the book page, so the counts are in the HTML without the script.
     countsList: countsHTML(book.counts),
-    throughBook: throughBookHTML(marksThroughBook(book.marks)),
+    throughBook: throughBookHTML(marksThroughBook(book.marks), markCounts(book.marks)),
     ...shelfPosition(book.marks),
   });
 }
@@ -489,14 +489,15 @@ for (const book of books) {
       .replace('<dd id="stat-top" class="serif-mark"></dd>', `<dd id="stat-top" class="serif-mark">${escapeHTML(book.topMark)}</dd>`)
       .replace('<div id="through-book"></div>', `<div id="through-book">${book.throughBook}</div>`)
       .replace('<ol id="counts" class="counts"></ol>', `<ol id="counts" class="counts">${book.countsList}</ol>`)
-      .replace('<div id="book-fingerprint" class="book-fingerprint"></div>', `<div id="book-fingerprint" class="book-fingerprint">${book.fingerprintLarge}<p class="fp-caption">Its punctuation fingerprint: each mark's share, on the same scale as every book on the shelf.</p>${twinLine(book)}</div>`),
+      .replace('<div id="book-fingerprint" class="book-fingerprint"></div>', `<div id="book-fingerprint" class="book-fingerprint">${book.fingerprintLarge}<p class="fp-caption">Its punctuation fingerprint: each mark's share, on the same square-root scale as every book on the shelf, so small marks still show.</p>${twinLine(book)}</div>`),
     script: 'reader.js',
     dataset: { slug: book.slug, title: book.title, byline: book.byline },
   });
 }
 
 // Modern book pages: counts only, so no reader.js (site/src/modern-page.ts).
-const modernContext = { modernMedians: modernMedians(modernShelfNumbers), gutenbergMedians: medians };
+// The modern shelf is novels, so it's set against the Gutenberg novels, not every book.
+const modernContext = { modernMedians: modernMedians(modernShelfNumbers), gutenbergMedians: N.shelfMedians(shelfNumbers.filter(b => b.genres.includes('Novels'))) };
 const byAuthor = new Map();
 for (const b of [...books.map(g => ({ slug: g.slug, title: g.title, author: g.author, year: g.publishedSort })), ...modern]) {
   byAuthor.set(b.author, [...(byAuthor.get(b.author) ?? []), b]);
@@ -545,9 +546,12 @@ const percentOf = (n, total) => `${Math.round((n / total) * 100)}%`;
 const timelineMetrics = ['semicolon', 'comma', 'wps', 'question', 'exclaim', 'dialogue'];
 // The measures HathiTrust's counts get right (exclamation marks only roughly).
 const MODERN_TIMELINE_METRICS = ['semicolon', 'comma', 'wps', 'question'];
+// Novels alone beside every book: the early spans are mostly philosophy and
+// history, so a change across the whole shelf can be a change in its mix.
+const novels = shelfNumbers.filter(b => b.genres.includes('Novels'));
 const timelines = timelineMetrics
   .map(key => `      <figure class="chart">
-        <figcaption><strong>${N.metric(key).label}</strong>: ${escapeHTML(N.trendSentence(shelfNumbers, key))}${key === 'wps' ? '. Dotted: counting ; and : as stops too' : ''}</figcaption>
+        <figcaption><strong>${N.metric(key).label}</strong>: ${escapeHTML(N.trendSentence(shelfNumbers, key))}. Novels alone: ${escapeHTML(N.trendSentence(novels, key, false))}${key === 'wps' ? '. Dotted: counting ; and : as stops too' : ''}</figcaption>
         ${N.timelineSVG(shelfNumbers, key, genres, MODERN_TIMELINE_METRICS.includes(key) ? modernShelfNumbers : [])}
         <p class="map-tip" hidden></p>
       </figure>`)
@@ -617,13 +621,17 @@ const strongest = [...links].sort((a, b) => Math.abs(b.rho) - Math.abs(a.rho))[0
 const popularityClaim = Math.abs(strongest.rho) < 0.1 ? 'Popular books punctuate like the rest.' : Math.abs(strongest.rho) < 0.3 ? 'Popular books punctuate almost like the rest.' : 'Popular books punctuate a little differently.';
 // A real minus sign, not a hyphen
 const signed = n => n.toFixed(2).replace('-', '−');
-const popularity = `Across the ${fmt(ranked.length)} ranked books, the closest link between download rank and any measure is for ${strongest.label.toLowerCase()}: a rank correlation of ${signed(strongest.rho)}, where 0 is no link and 1 or −1 a perfect one.`;
+// Which way the link runs, in the books' own numbers: rank 1 is the most downloaded.
+const byRankOrder = [...ranked].sort((a, b) => a.rank - b.rank);
+const [topMedian, bottomMedian] = [byRankOrder.slice(0, 500), byRankOrder.slice(-500)].map(list => N.median(list.map(b => b[strongest.key])));
+const popularity = `Across the ${fmt(ranked.length)} ranked books, the closest link between download rank and any measure is for ${strongest.label.toLowerCase()}: the 500 most downloaded books have ${topMedian > bottomMedian ? 'more' : 'fewer'}, a median of ${N.describeValue(strongest.key, topMedian)} against ${N.formatValue(strongest.key, bottomMedian)} for the 500 least downloaded. That's a rank correlation of ${signed(strongest.rho)}, where 0 is no link and 1 or −1 a perfect one.`;
 const rankLinks = links.map(({ label, rho }) => `      <li>${label}: ${N.correlationWords(rho)} (${signed(rho)})</li>`).join('\n');
 
 const recordBooks = shelfNumbers.filter(b => b.words >= 2000);
-// Modern books can hold the records their counts get right: not dialogue (it needs
-// the text), dashes (a fifth high) or all marks (only the ten tracked ones).
-const MODERN_RECORD_METRICS = ['semicolon', 'colon', 'comma', 'exclaim', 'question', 'wps'];
+// Modern books can hold the records their counts get right (MODERN_TIMELINE_METRICS's
+// list): not exclamation marks or colons (rough), dialogue (it needs the text),
+// dashes (a fifth high) or all marks (only the ten tracked ones).
+const MODERN_RECORD_METRICS = ['semicolon', 'comma', 'question', 'wps'];
 const modernSlugs = new Set(modern.map(b => b.slug));
 const recordList = [
   ['Most semicolons', 'semicolon', -1],
@@ -692,7 +700,12 @@ const fill = {
   hits,
   guessed: guesses.length,
   hitRate: percentOf(hits, guesses.length),
-  chance: percentOf(1, authors.length),
+  // One decimal: it's under 1%.
+  chance: `${(100 / authors.length).toFixed(1)}%`,
+  topAuthor: escapeHTML(authors[0].author),
+  topAuthorRate: `${((authors[0].books.length / guesses.length) * 100).toFixed(1)}%`,
+  timelineBooks: fmt(shelfNumbers.filter(b => b.year !== null && b.year >= N.TIMELINE_FROM && b.year < N.TIMELINE_TO).length),
+  undated: fmt(shelfNumbers.filter(b => b.year === null).length),
   popularity: escapeHTML(popularity),
   popularityClaim,
   fetched: fetchedText,

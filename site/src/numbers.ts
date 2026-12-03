@@ -429,10 +429,10 @@ export const trendEnds = (books: BookNumbers[], key: MetricKey) => firstAndLast(
 
 // "10.1 semicolons per 1,000 words in 1775–1799, 1.8 in 1950–1974": the
 // medians of the first and last 25-year spans with enough books.
-export function trendSentence(books: BookNumbers[], key: MetricKey): string {
+export function trendSentence(books: BookNumbers[], key: MetricKey, withUnit = true): string {
   const ends = trendEnds(books, key);
   if (!ends) return 'too few dated books to say';
-  return `${describeValue(key, ends.first.value)} in ${spanText(ends.first)}, ${formatValue(key, ends.last.value)} in ${spanText(ends.last)}`;
+  return `${(withUnit ? describeValue : formatValue)(key, ends.first.value)} in ${spanText(ends.first)}, ${formatValue(key, ends.last.value)} in ${spanText(ends.last)}`;
 }
 
 // Words per sentence if every semicolon and colon ended a sentence too.
@@ -753,7 +753,7 @@ export function bookAuthorHTML(
         ${print}
         ${guess === undefined ? '' : `<p class="view-note"><a href="numbers.html?author=${encodeURIComponent(author)}#authors">${escapeHTML(author)} on the numbers page</a></p>`}
       </div>
-      <div class="numbers-table-wrap"><table class="compare-table"><caption>Marks per 1,000 words, except words per sentence and dialogue (the share of words inside quotation marks).</caption><thead><tr><td></td>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="numbers-table-wrap"><table class="compare-table"><caption>Marks per 1,000 words, except words per sentence and dialogue (the share of words inside quotation marks).${several ? ` ${escapeHTML(author)}'s average is the mean of their books; the last column is the median of every book on the shelf.` : ''}</caption><thead><tr><td></td>${head}</tr></thead><tbody>${rows}</tbody></table></div>
     </div>
     ${several ? `<ul class="author-books">${shelfBooks}</ul>` : ''}
   </section>`;

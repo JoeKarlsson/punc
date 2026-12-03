@@ -28,17 +28,23 @@ const LOUD = new Set(['?', '!']);
 
 export const escapeHTML = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const percent = (share: number) => `${(share * 100).toFixed(share < 0.01 ? 1 : 0)}%`;
+// One decimal everywhere, so a series reads 0.6%, 1.0%, 12.0%; none at all is 0%.
+const percent = (share: number) => (share === 0 ? '0%' : `${(share * 100).toFixed(1)}%`);
 
-// Share of all marks for each tracked mark. "(" stands for both parentheses.
-export function markShares(marks: string[]): number[] {
+// How many of each tracked mark. "(" stands for both parentheses.
+export function markCounts(marks: string[]): number[] {
   const counts = new Map<string, number>();
   for (const m of marks) {
     const key = m === ')' ? '(' : m;
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
+  return TRACKED_MARKS.map(({ mark }) => counts.get(mark) ?? 0);
+}
+
+// Share of all marks for each tracked mark.
+export function markShares(marks: string[]): number[] {
   const total = Math.max(marks.length, 1);
-  return TRACKED_MARKS.map(({ mark }) => (counts.get(mark) ?? 0) / total);
+  return markCounts(marks).map(n => n / total);
 }
 
 // For each tracked mark, its share of the marks in each of `slices` equal
@@ -82,15 +88,18 @@ export function fingerprintHTML(shares: number[], className = 'fingerprint'): st
 
 // One row per mark: ten bars, one per tenth of the book, each row scaled to
 // its own peak (written beside it), so the shape of the change is what shows.
-export function throughBookHTML(series: number[][]): string {
+// counts: each mark's total in the book (markCounts). A mark used fewer than
+// THROUGH_BOOK_MIN times gets no row: one "!" would fill its row's tallest bar.
+export const THROUGH_BOOK_MIN = 20;
+export function throughBookHTML(series: number[][], counts: number[]): string {
   const W = 200;
   const H = 40;
   const GAP = 2;
   const barW = (W - GAP * 9) / 10;
   const rows = TRACKED_MARKS.map(({ mark, name }, m) => {
     const values = series[m]!;
+    if (counts[m]! < THROUGH_BOOK_MIN) return '';
     const peak = Math.max(...values);
-    if (peak === 0) return '';
     const bars = values
       .map((v, i) => {
         const h = Math.max(1, (v / peak) * H);

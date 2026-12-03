@@ -4,7 +4,7 @@ import { unpackPage, type ShelfMarks } from './shelf-marks';
 import { createScoreScroller, createSpiralExplorer, drawScore, downloadCanvas, type SpiralExplorer } from './canvas';
 import { initPosters } from './posters';
 import { initShare, setUpCopyButton } from './share';
-import { countsHTML, fingerprintHTML, MARK_NAMES, mapSVG, markShares, marksThroughBook, shelfPosition, throughBookHTML, type MapPoint } from './patterns';
+import { countsHTML, fingerprintHTML, MARK_NAMES, mapSVG, markCounts, markShares, marksThroughBook, shelfPosition, throughBookHTML, type MapPoint } from './patterns';
 import { afterFirstPaint, yieldToBrowser } from './first-paint';
 import { setUpMapTooltips } from './map-tooltips';
 import { track } from './track';
@@ -86,9 +86,9 @@ async function showBook(book: ShownBook, loadPages: () => Promise<string[]>, tit
   const twin = fingerprint.querySelector('.fp-twin');
   fingerprint.innerHTML =
     fingerprintHTML(markShares(book.marks), 'fingerprint fingerprint-large') +
-    '<p class="fp-caption">Its punctuation fingerprint: each mark\'s share, on the same scale as every book on the shelf.</p>';
+    '<p class="fp-caption">Its punctuation fingerprint: each mark\'s share, on the same square-root scale as every book on the shelf, so small marks still show.</p>';
   if (twin) fingerprint.append(twin);
-  byId('through-book').innerHTML = throughBookHTML(marksThroughBook(book.marks));
+  byId('through-book').innerHTML = throughBookHTML(marksThroughBook(book.marks), markCounts(book.marks));
   describeCanvases(book);
   // The stats are up; let them paint before the score, so the whole book isn't
   // one long task on a slow phone.

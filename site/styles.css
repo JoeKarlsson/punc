@@ -2823,13 +2823,13 @@ code {
 #map { --section-height: 560px; }
 
 @media (max-width: 720px) {
-  #time { --section-height: 2330px; }
+  #time { --section-height: 2660px; }
   #genres { --section-height: 2580px; }
   #authors { --section-height: 3920px; }
   #compare { --section-height: 1130px; }
   #twins { --section-height: 1590px; }
   #grammar { --section-height: 1980px; }
-  #popularity { --section-height: 900px; }
+  #popularity { --section-height: 1020px; }
   #records { --section-height: 2960px; }
   #map { --section-height: 790px; }
 }

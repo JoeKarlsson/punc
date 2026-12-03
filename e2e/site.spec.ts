@@ -353,7 +353,7 @@ test('a book page shows its fingerprint, how its marks change, and describes its
   await openBook(page, 'alice');
   const fingerprint = page.locator('#book-fingerprint .fingerprint');
   await expect(fingerprint.locator('.fp-slot')).toHaveCount(10);
-  await expect(fingerprint).toHaveAttribute('aria-label', /^Punctuation fingerprint: comma 30%, period 12%, double quote 28%/);
+  await expect(fingerprint).toHaveAttribute('aria-label', /^Punctuation fingerprint: comma 30.1%, period 12.4%, double quote 27.6%/);
   await expect(page.locator('#score-canvas')).toHaveAttribute('aria-label', /8,076 marks, mostly comma 30%, double quote 28%, period 12%/);
   await expect(page.locator('#spiral-canvas')).toHaveAttribute('aria-label', /arrow keys to move\.$/);
 

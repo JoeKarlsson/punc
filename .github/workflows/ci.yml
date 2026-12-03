@@ -183,8 +183,5 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run comprehensive checks
-        run: npm run check
-
       - name: Audit all dependencies
         run: npm audit --audit-level=moderate

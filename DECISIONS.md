@@ -2,6 +2,18 @@
 
 Joe's verdicts on Punc's design and data, newest first. Read before changing what they cover.
 
+## 2026-12-03: Authors folded, Records with covers, chart fixes from the dataviz review
+
+- **Authors: option C.** Joe said the old notes section felt "super unbalanced" and chose "the folded one". The finding stands alone. The method, the note on editions and the Darmon comparison sit under "How this was tested", like Over time's "How this was counted". The note on what the squares mean moved to the author list's key.
+- **Records: option A.** Joe asked for something "more visual", with "the book cover and then ... underneath we can have like the name and the record". Each record shows the holder's dithered cover with its title, author and number in large pink type. Second and third place are plain lines below. Modern books get the type-only cover their own pages use.
+- **The round 1 chart fixes ship as mocked:**
+  - The white over-time line fades where 25 years hold fewer than 20 books.
+  - Both median lines are labelled.
+  - The map dots are smaller and see-through, with an axis ending at 9.
+  - The table's book column is pinned and its numbers are right-aligned.
+  - The scanner type is 12px.
+  - Share cards gain a line saying what the bars are, plus the site's address.
+
 ## 2026-12-03: no Popularity section on the numbers page
 
 - **The numbers page drops Popularity** (download rank against the measures). Joe: "we basically compare it and we're like, oh, there's nothing here. It feels like a waste of space." The closest link was a rank correlation of −0.17, for question marks.

@@ -31,7 +31,7 @@ await build({
 // The browser's own code, bundled for Node so the pages match what it draws.
 const analyzerPath = join(tmpdir(), `punc-site-analyze-${process.pid}.mjs`);
 await build({ entryPoints: [join(SITE, 'src/node-entry.ts')], bundle: true, platform: 'node', format: 'esm', outfile: analyzerPath });
-const { bookPageTitle, booksIndexHTML, cardHTML, perMille, toColumns, countsHTML, fingerprintHTML, markCounts, markShares, marksThroughBook, modernMarkCount, modernMedians, modernNumbers, modernPageHTML, modernShares, numbers: N, TRACKED_MARKS, shelfPosition, SHELF_PAGE_SIZE, throughBookHTML } = await import(pathToFileURL(analyzerPath).href);
+const { bookPageTitle, booksIndexHTML, cardHTML, perMille, toColumns, countsHTML, fingerprintHTML, markCounts, markShares, marksThroughBook, modernMarkCount, modernMedians, modernNumbers, modernPageHTML, modernShares, numbers: N, typeCoverHTML, TRACKED_MARKS, shelfPosition, SHELF_PAGE_SIZE, throughBookHTML } = await import(pathToFileURL(analyzerPath).href);
 await rm(analyzerPath);
 
 // GitHub Pages can't send headers, so the policy rides in a meta tag, first in
@@ -620,6 +620,7 @@ const recordBooks = shelfNumbers.filter(b => b.words >= 2000);
 // not exclamation marks or colons (rough), dialogue (it needs the text),
 // dashes (a fifth high) or all marks (only the ten tracked ones).
 const modernSlugs = new Set(modern.map(b => b.slug));
+const coverSlugs = new Set(catalog.filter(b => b.cover).map(b => b.slug));
 const recordList = [
   ['Most semicolons', 'semicolon', -1],
   ['Most colons', 'colon', -1],
@@ -637,7 +638,13 @@ const records = recordList
     // One book per author, or the volumes of one collected works fill a list.
     const candidates = MODERN_TIMELINE_METRICS.includes(key) ? [...recordBooks, ...modernShelfNumbers] : recordBooks;
     const top = [...candidates].sort((a, b) => order * (a[key] - b[key])).filter((b, i, all) => all.findIndex(o => o.author === b.author) === i).slice(0, 3);
-    return `      <div class="record"><h3 class="record-name">${heading}</h3><ol>${top.map(b => `<li><a href="books/${b.slug}/">${escapeHTML(b.title)}</a>, ${escapeHTML(b.author)}: ${escapeHTML(N.describeValue(key, b[key]))}${modernSlugs.has(b.slug) ? ' (counted from HathiTrust)' : ''}</li>`).join('')}</ol></div>`;
+    const [first, ...rest] = top;
+    const from = b => (modernSlugs.has(b.slug) ? ' (counted from HathiTrust)' : '');
+    const cover = coverSlugs.has(first.slug) ? `<img data-poster src="covers/${first.slug}.jpg" alt="" loading="lazy" decoding="async">` : typeCoverHTML(first);
+    return `      <div class="record"><h3 class="record-name">${heading}</h3>
+        <a class="record-top" href="books/${first.slug}/"><span class="record-cover poster">${cover}</span><span class="record-title">${escapeHTML(first.title)}</span></a>
+        <p class="record-who">${escapeHTML(first.author)}</p><p class="record-value">${escapeHTML(N.describeValue(key, first[key]))}${from(first)}</p>
+        <ol class="record-rest" start="2">${rest.map(b => `<li><a href="books/${b.slug}/">${escapeHTML(b.title)}</a>, ${escapeHTML(b.author)}: ${escapeHTML(N.formatValue(key, b[key]))}${from(b)}</li>`).join('')}</ol></div>`;
   })
   .join('\n');
 

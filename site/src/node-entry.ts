@@ -7,4 +7,4 @@ export { SHELF_PAGE_SIZE } from './paging';
 export { cardHTML, perMille, shelfBooksFrom } from './card';
 export { toColumns } from './columns';
 export * as numbers from './numbers';
-export { modernMarkCount, modernMedians, modernNumbers, modernPageHTML, modernShares } from './modern-page';
+export { modernMarkCount, modernMedians, modernNumbers, modernPageHTML, modernShares, typeCoverHTML } from './modern-page';

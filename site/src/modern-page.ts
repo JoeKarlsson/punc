@@ -96,7 +96,7 @@ export interface ModernPageContext {
 }
 
 // The cover's words name the link it's in.
-function typeCoverHTML(book: Pick<ModernBook, 'title' | 'author'>): string {
+export function typeCoverHTML(book: Pick<ModernBook, 'title' | 'author'>): string {
   return `<span class="type-cover"><span class="type-cover-title">${escapeHTML(book.title)}</span><span class="type-cover-author">${escapeHTML(book.author)}</span></span>`;
 }
 

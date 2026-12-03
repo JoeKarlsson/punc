@@ -1990,14 +1990,6 @@ code {
   font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
 }
 
-/* What others found, after Punc's own numbers */
-.numbers-context {
-  max-width: 34em;
-  margin: 0 0 var(--space-5);
-  font-size: 1rem;
-  color: var(--muted);
-}
-
 /* Big-number tiles: the numbers page's findings and the About page's features */
 .tiles {
   display: grid;
@@ -2390,13 +2382,6 @@ code {
   overflow-x: auto;
 }
 
-/* Two notes side by side when there's room for both */
-.numbers-notes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26em), 1fr));
-  column-gap: var(--space-7);
-}
-
 /* Two parts of a section side by side when there's room for both */
 .numbers-split {
   display: grid;
@@ -2778,15 +2763,78 @@ code {
   color: var(--muted);
 }
 
+/* Each record: the holder's cover, its title, author and number, then
+   second and third as plain lines. */
 .records {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-6) var(--space-5);
 }
 
-.records ol {
+.record-top {
+  display: block;
+  margin-top: var(--space-2);
+  color: inherit;
+  text-decoration: none;
+}
+
+.record-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  transform: rotate(-1.2deg);
+}
+
+.record:nth-child(even) .record-cover {
+  transform: rotate(1.4deg);
+}
+
+.record-title {
+  display: block;
+  margin-top: var(--space-2);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.record-top:hover .record-title,
+.record-top:focus-visible .record-title {
+  color: var(--pink);
+}
+
+.record-who {
+  margin: 0;
+  color: var(--muted);
+}
+
+.record-value {
   margin: var(--space-1) 0 0;
-  padding-left: 1.2em;
+  font-family: var(--poster);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--pink);
+}
+
+.record-rest {
+  margin: var(--space-2) 0 0;
+  padding-left: 1.4em;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .records {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-3);
+  }
+
+  .record-value {
+    font-size: 1.25rem;
+  }
+
+  .record-rest {
+    font-size: 0.85rem;
+  }
 }
 
 @media (max-width: 720px) {
@@ -2853,21 +2901,21 @@ code {
 }
 #time { --section-height: 1680px; }
 #genres { --section-height: 930px; }
-#authors { --section-height: 2500px; }
+#authors { --section-height: 1770px; }
 #compare { --section-height: 740px; }
 #twins { --section-height: 1560px; }
 #grammar { --section-height: 680px; }
-#records { --section-height: 1550px; }
+#records { --section-height: 1780px; }
 #map { --section-height: 560px; }
 
 @media (max-width: 720px) {
   #time { --section-height: 2660px; }
   #genres { --section-height: 2580px; }
-  #authors { --section-height: 3920px; }
+  #authors { --section-height: 3280px; }
   #compare { --section-height: 1130px; }
   #twins { --section-height: 1590px; }
   #grammar { --section-height: 1980px; }
-  #records { --section-height: 2960px; }
+  #records { --section-height: 3470px; }
   #map { --section-height: 790px; }
 }
 

@@ -5,6 +5,7 @@
 // every book.
 import { afterFirstPaint, yieldToBrowser } from './first-paint';
 import { setUpMapTooltips } from './map-tooltips';
+import { initPosters } from './posters';
 import {
   authorDetailHTML,
   authorProfile,
@@ -253,6 +254,8 @@ const loadJSON = async (file: string) => {
 // modern-numbers.json leaves out what every modern book has the same (build.mjs).
 const asModern = (books: BookNumbers[]) =>
   books.map(b => ({ ...b, yearLabel: String(b.year), genres: [], rank: null, dialogue: NaN, pausesPerStop: NaN, loudness: NaN }));
+initPosters();
+
 afterFirstPaint()
   .then(() => Promise.all([loadJSON('numbers-columns.json'), loadJSON('modern-numbers.json').then(asModern)]))
   .then(drawBooks)

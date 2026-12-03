@@ -76,7 +76,7 @@
     "@playwright/test": "^1.65.1",
     "@swc/jest": "^0.2.36",
     "@types/jest": "^30.0.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/pdfkit": "^0.17.7",
     "@types/through2": "^5.0.0",
     "@typescript-eslint/eslint-plugin": "^8.74.0",

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 // Screenshot comparisons of the parts every page is built from, at desktop
 // and phone width (the visual-desktop and visual-phone projects). Baselines
@@ -12,19 +12,41 @@ async function open(page: Page, path: string) {
   await page.evaluate(() => document.fonts.ready);
 }
 
+// Each element is shot on its own: everything that isn't the element or one of
+// its ancestors is hidden first. Otherwise the element's position comes from
+// all the content above it, and a copy edit there moves it by a fraction of a
+// pixel, which changes how every edge in the shot anti-aliases.
+// The rest comes back after the shot, for the next one on the page.
+async function expectShot(locator: Locator, name: string) {
+  const showAll = await locator.evaluateHandle(element => {
+    const hidden: Array<[HTMLElement, string]> = [];
+    for (let el: Element = element; el.parentElement; el = el.parentElement) {
+      for (const sibling of el.parentElement.children) {
+        if (sibling !== el && sibling instanceof HTMLElement) {
+          hidden.push([sibling, sibling.style.display]);
+          sibling.style.display = 'none';
+        }
+      }
+    }
+    return () => hidden.forEach(([el, display]) => (el.style.display = display));
+  });
+  await expect(locator).toHaveScreenshot(name);
+  await showAll.evaluate(show => show());
+}
+
 test('header and footer', async ({ page }) => {
   await open(page, 'about.html');
-  await expect(page.locator('.site-header')).toHaveScreenshot('header.png');
-  await expect(page.locator('.site-footer')).toHaveScreenshot('footer.png');
+  await expectShot(page.locator('.site-header'), 'header.png');
+  await expectShot(page.locator('.site-footer'), 'footer.png');
 });
 
 test('front page hero and a shelf card', async ({ page }) => {
   await open(page, './');
-  await expect(page.locator('.hero')).toHaveScreenshot('hero.png');
+  await expectShot(page.locator('.hero'), 'hero.png');
   const card = page.locator('#shelf li').first();
   // Posters are dithered once their cover loads
   await expect(card.locator('.poster-art')).toBeVisible();
-  await expect(card).toHaveScreenshot('shelf-card.png');
+  await expectShot(card, 'shelf-card.png');
 });
 
 test('the front page on a 2560 pixel screen stays in its centered column', async ({ page }, testInfo) => {
@@ -40,24 +62,24 @@ test('the front page on a 2560 pixel screen stays in its centered column', async
 test('page titles', async ({ page }) => {
   for (const name of ['about', 'numbers', 'read']) {
     await open(page, `${name}.html`);
-    await expect(page.locator('h1:visible')).toHaveScreenshot(`title-${name}.png`);
+    await expectShot(page.locator('h1:visible'), `title-${name}.png`);
   }
 });
 
 test('a book page head and its views', async ({ page }) => {
   await open(page, 'books/frankenstein/');
   await expect(page.locator('.book-poster .poster-art')).toBeVisible();
-  await expect(page.locator('.book-head')).toHaveScreenshot('book-head.png');
-  await expect(page.locator('.views')).toHaveScreenshot('book-views.png');
+  await expectShot(page.locator('.book-head'), 'book-head.png');
+  await expectShot(page.locator('.views'), 'book-views.png');
   await page.click('[data-view=counts]');
   // The click leaves the mouse over the chart, and a hovered bar turns pink, so
   // a small layout shift would change which bar the shot catches. Park it.
   await page.mouse.move(0, 0);
-  await expect(page.locator('#through-book')).toHaveScreenshot('through-book.png');
+  await expectShot(page.locator('#through-book'), 'through-book.png');
 });
 
 test('the map', async ({ page }) => {
   await open(page, 'numbers.html');
   await expect(page.locator('.shelf-map a[data-tip]').first()).toBeAttached();
-  await expect(page.locator('.shelf-map')).toHaveScreenshot('map.png');
+  await expectShot(page.locator('.shelf-map'), 'map.png');
 });

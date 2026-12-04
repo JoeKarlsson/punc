@@ -322,6 +322,13 @@ main {
   .pick-shelf > li:nth-child(n + 5) {
     display: none;
   }
+
+  /* A lone link, so it gets a full 44px tap target on touch screens */
+  .pick-all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 /* The front page scanner (site/src/scanner.ts) */

@@ -2,6 +2,12 @@
 
 Joe's verdicts on Punc's design and data, newest first. Read before changing what they cover.
 
+## 2026-12-04: Records are prose fiction only; the author test ignores quote and dash style
+
+- **The author test counts " and ' as one mark and -- as one dash.** Which quote mark a book uses, and whether it prints a dash as -- or as one mark, is up to the edition. In 860 of 2,456 books, -- doubles the dash share. Joe said to fix it. The hit rate barely moves (285 of 915 books, against 282 counted as printed), but Dickens goes from 0 of 24 books named to 7. Fingerprints, twins and the map still show the marks as printed.
+
+- **Records count only prose fiction.** That means books in a fiction genre (novels, short stories, romance, adventure, science fiction, horror, mystery), excluding plays, poetry and histories. Joe said to fix it once a dictionary held two of the ten covers and a chess book a third. A dictionary of synonyms, a division roster, chess notation, a geography schoolbook and a burlesque play all topped lists, and none of them is running prose.
+
 ## 2026-12-03: Authors folded, Records with covers, chart fixes from the dataviz review
 
 - **Authors: option C.** Joe said the old notes section felt "super unbalanced" and chose "the folded one". The finding stands alone. The method, the note on editions and the Darmon comparison sit under "How this was tested", like Over time's "How this was counted". The note on what the squares mean moved to the author list's key.

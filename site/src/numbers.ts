@@ -4,7 +4,7 @@
 // the charts; numbers-page.ts reuses the comparison markup in the browser.
 
 import { countWords } from '../../src/text';
-import { TRACKED_MARKS, fingerprintHTML, markShares, niceAxis, shelfPosition } from './patterns';
+import { TRACKED_MARKS, fingerprintHTML, markCounts, markShares, niceAxis, shelfPosition } from './patterns';
 
 export type MetricKey = 'semicolon' | 'comma' | 'colon' | 'dash' | 'exclaim' | 'question' | 'marks' | 'wps' | 'dialogue';
 
@@ -236,16 +236,33 @@ export interface Guess {
   guessed: string;
 }
 
+// The author test's fingerprint. Whether an edition quotes with " or ' and
+// prints a dash as - or --, is the printer's choice, not the author's: both
+// quote marks count as one, and a run of hyphens as one dash (dashRuns).
+const QUOTE = TRACKED_MARKS.findIndex(m => m.mark === '"');
+const APOSTROPHE = TRACKED_MARKS.findIndex(m => m.mark === "'");
+const DASH = TRACKED_MARKS.findIndex(m => m.mark === '-');
+export function authorTestShares(marks: string[], dashRuns: number): number[] {
+  const counts = markCounts(marks);
+  counts[QUOTE]! += counts[APOSTROPHE]!;
+  counts[APOSTROPHE] = 0;
+  counts[DASH] = dashRuns;
+  const total = Math.max(counts.reduce((sum, n) => sum + n, 0), 1);
+  return counts.map(n => n / total);
+}
+
+type Fingerprint = (book: BookNumbers) => number[];
+
 // Leave one book out, average each author's other books, and guess the
 // author whose average is closest to the book's fingerprint.
-export function guessAuthors(authors: Array<{ author: string; books: BookNumbers[] }>): Guess[] {
+export function guessAuthors(authors: Array<{ author: string; books: BookNumbers[] }>, fingerprint: Fingerprint = b => b.shares): Guess[] {
   const guesses: Guess[] = [];
   for (const { books } of authors) {
     for (const book of books) {
       let best = { author: '', distance: Infinity };
       for (const other of authors) {
         const rest = other.books.filter(b => b !== book);
-        const distance = fingerprintDistance(book.shares, averageShares(rest.map(b => b.shares)));
+        const distance = fingerprintDistance(fingerprint(book), averageShares(rest.map(fingerprint)));
         if (distance < best.distance) best = { author: other.author, distance };
       }
       guesses.push({ book, guessed: best.author });
@@ -256,17 +273,19 @@ export function guessAuthors(authors: Array<{ author: string; books: BookNumbers
 
 export const hitRate = (guesses: Guess[]) => guesses.filter(g => g.guessed === g.book.author).length / Math.max(guesses.length, 1);
 
-// The author test again with one tracked mark left out of every fingerprint
-// (the other shares rescaled to add up to 1): how much each mark carries.
-export function hitRateWithout(authors: Array<{ author: string; books: BookNumbers[] }>): Array<{ mark: string; name: string; rate: number }> {
-  return TRACKED_MARKS.map(({ mark, name }, dropped) => {
-    const without = (shares: number[]) => {
-      const kept = shares.map((s, i) => (i === dropped ? 0 : s));
+// The author test again with one mark left out of every fingerprint (the
+// other shares rescaled to add up to 1): how much each mark carries. Marks the
+// fingerprint never holds (the apostrophe, counted with the quotes) are skipped.
+export function hitRateWithout(authors: Array<{ author: string; books: BookNumbers[] }>, fingerprint: Fingerprint = b => b.shares): Array<{ mark: string; name: string; rate: number }> {
+  const books = authors.flatMap(a => a.books);
+  return TRACKED_MARKS.flatMap(({ mark, name }, dropped) => {
+    if (books.every(b => fingerprint(b)[dropped] === 0)) return [];
+    const without = (book: BookNumbers) => {
+      const kept = fingerprint(book).map((s, i) => (i === dropped ? 0 : s));
       const total = kept.reduce((sum, s) => sum + s, 0);
       return total > 0 ? kept.map(s => s / total) : kept;
     };
-    const rate = hitRate(guessAuthors(authors.map(a => ({ author: a.author, books: a.books.map(b => ({ ...b, shares: without(b.shares) })) }))));
-    return { mark, name, rate };
+    return [{ mark, name, rate: hitRate(guessAuthors(authors, without)) }];
   });
 }
 

@@ -72,7 +72,7 @@
     <details class="how-counted">
       <summary>How this was tested</summary>
       <p class="numbers-note">Take one book away from its author. Average the fingerprints of each author's other books, and guess whichever author's average is closest to the book. For the {{authors}} authors with at least three different works on the shelf, that guess names the right author for {{hits}} of {{guessed}} books. Leave any one mark out of every fingerprint and the test still gets {{withoutLow}} to {{withoutHigh}} right, so no single mark decides it. Leaving out the {{markMost}} costs the most, and the {{markLeast}} the least.</p>
-      <p class="numbers-note">Some of what the marks pick up is the edition rather than the author: whether it quotes with " or ', and whether it sets a dash as -- (two marks here) or a single one. Counted as one mark, " and ' leave the hit rate about the same but change which books are named.</p>
+      <p class="numbers-note">Whether a book quotes with " or ', and whether it prints a dash as -- or as one mark, is up to its edition, not its author. So the test counts " and ' as one mark and -- as one dash. Counted as printed, the marks name the right author for {{printedHits}} books instead of {{hits}}: about as many, but not always the same ones.</p>
       <p class="numbers-note">Alexandra Darmon and colleagues (<a href="https://doi.org/10.1017/S0956792520000157">2021</a>) tried this on Project Gutenberg too, with 651 authors and a neural network that learns which mark follows which, and named the right author about 62% of the time. Their model is stronger and their setup different, so the numbers don't compare directly. One of their cautions holds here: a Gutenberg text is punctuated by its editors, printers and translators as well as its author.</p>
     </details>
     <div class="author-explorer">
@@ -142,7 +142,7 @@
 
   <section id="records" class="numbers-section">
     <h2 class="section-title">Records</h2>
-    <p class="numbers-note">The top three books for each measure, one per author, among books of at least 2,000 words. Reference books, rosters and chess notation lead some lists: they're on the shelf, but they aren't running prose.</p>
+    <p class="numbers-note">The top three novels and stories for each measure, one per author, among books of at least 2,000 words. Dictionaries, rosters, chess books and other works that aren't running prose are left out, since they top the lists otherwise.</p>
     <div class="records">
 <!--RECORDS-->
     </div>

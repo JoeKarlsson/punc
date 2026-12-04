@@ -107,6 +107,7 @@ const books = [];
 // For the numbers page: each book's measures, the clusters of touching marks
 // across the shelf, and each book's "which mark comes next" grid.
 const shelfNumbers = [];
+const authorTestPrints = new Map();
 const clusters = new Map();
 const nextMarkGrids = [];
 for (const meta of catalog) {
@@ -115,6 +116,7 @@ for (const meta of catalog) {
   const record = JSON.parse(gunzipSync(await readFile(marksPath)).toString('utf8'));
   const book = { ...record, marks: Array.from(record.marks) };
   shelfNumbers.push(N.bookNumbers(book, meta));
+  authorTestPrints.set(meta.slug, N.authorTestShares(book.marks, book.dashes));
   for (const [cluster, count] of book.clusters) {
     const seen = clusters.get(cluster) ?? { count: 0, books: 0 };
     clusters.set(cluster, { count: seen.count + count, books: seen.books + 1 });
@@ -421,7 +423,8 @@ const twinLine = book => {
 // Can the marks name the author: each book of the authors with three or more
 // works, held out and guessed. Shown on the numbers page and book pages.
 const authors = N.authorsWithWorks(shelfNumbers, 3);
-const guesses = N.guessAuthors(authors);
+const authorTestPrint = b => authorTestPrints.get(b.slug);
+const guesses = N.guessAuthors(authors, authorTestPrint);
 // Every book with a named author gets a section on its author; "Various" and
 // "Anonymous" aren't one.
 const authorShelf = new Map(N.authorsWithWorks(shelfNumbers, 1).map(({ author, books: list }) => [author, list]));
@@ -566,6 +569,8 @@ const genrePrints = genres
 
 const typical = N.typicalDistance(shelfNumbers);
 const hits = guesses.filter(g => g.guessed === g.book.author).length;
+// The same test on the marks as printed, for the note on editions.
+const printedHits = N.guessAuthors(authors).filter(g => g.guessed === g.book.author).length;
 // The author list, and the first author shown in full until another is
 // picked; the browser draws the rest, and every career chart.
 const guessedBySlug = new Map(guesses.map(g => [g.book.slug, g.guessed]));
@@ -615,7 +620,12 @@ const clusterItems = [...clusters]
   .map(([cluster, { count, books: inBooks }]) => `      <li><span class="cluster-marks">${escapeHTML(cluster)}</span><span class="cluster-count">${fmt(count)} times, in ${inBooks} books</span></li>`)
   .join('\n');
 
-const recordBooks = shelfNumbers.filter(b => b.words >= 2000);
+// Prose fiction only: dictionaries, rosters, chess notation, textbooks and plays
+// top the lists otherwise. Children's alone takes in schoolbooks, and a fiction
+// genre on a play or a history of name lists doesn't make it running prose.
+const FICTION = ['Novels', 'Short stories', 'Romance', 'Adventure', 'Science fiction and fantasy', 'Horror and gothic', 'Mystery and crime'];
+const NOT_PROSE = ['Plays', 'Poetry', 'History and lives'];
+const recordBooks = shelfNumbers.filter(b => b.words >= 2000 && b.genres.some(g => FICTION.includes(g)) && !b.genres.some(g => NOT_PROSE.includes(g)));
 // Modern books hold only the records their counts get right (MODERN_TIMELINE_METRICS):
 // not exclamation marks or colons (rough), dialogue (it needs the text),
 // dashes (a fifth high) or all marks (only the ten tracked ones).
@@ -650,7 +660,9 @@ const records = recordList
 
 // The findings the page leads with.
 const shrink = N.shrinkingSentence(shelfNumbers);
-const withoutMarks = N.hitRateWithout(authors).sort((a, b) => a.rate - b.rate);
+const withoutMarks = N.hitRateWithout(authors, authorTestPrint)
+  .map(r => (r.mark === '"' ? { ...r, name: 'quote marks' } : r))
+  .sort((a, b) => a.rate - b.rate);
 const genreMedian = (genre, key) => N.median(shelfNumbers.filter(b => b.genres.includes(genre)).map(b => b[key]));
 const genresBy = key => [...genres].sort((a, b) => genreMedian(a, key) - genreMedian(b, key));
 const mostDialogue = genresBy('dialogue').at(-1);
@@ -692,6 +704,7 @@ const fill = {
   ancient: shelfNumbers.filter(b => b.year !== null && b.year < N.TIMELINE_FROM).length,
   authors: authors.length,
   hits,
+  printedHits,
   guessed: guesses.length,
   hitRate: percentOf(hits, guesses.length),
   // One decimal: it's under 1%.

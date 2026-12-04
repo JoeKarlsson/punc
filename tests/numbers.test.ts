@@ -1,4 +1,5 @@
 import {
+  authorTestShares,
   authorsWithWorks,
   countDashes,
   dialogueShare,
@@ -75,9 +76,20 @@ describe('numbers page measures', () => {
     const shares = (comma: number) => TRACKED_MARKS.map(({ mark }) => (mark === ',' ? comma : mark === '.' ? 1 - comma : 0));
     const authors = ['A', 'B'].map((author, i) => ({ author, books: [0, 1, 2].map(n => book({ author, slug: `${author}${n}`, shares: shares(i ? 0.8 : 0.2) })) }));
     const rates = Object.fromEntries(hitRateWithout(authors).map(r => [r.mark, r.rate]));
-    expect(rates[';']).toBe(1);
     // Without the comma every book is all periods, and the guess can't tell them apart
     expect(rates[',']).toBe(0.5);
+    // A mark no fingerprint holds, like the apostrophe in the author test's, has nothing to leave out
+    expect(Object.keys(rates)).toEqual([',', '.']);
+  });
+
+  test("the author test's fingerprint counts both quote marks as one and a run of hyphens as one dash", () => {
+    // Two marks of each quote style, and one dash printed as --
+    const shares = authorTestShares([',', '"', '"', "'", "'", '-', '-'], 1);
+    const share = (mark: string) => shares[TRACKED_MARKS.findIndex(m => m.mark === mark)];
+    expect(share('"')).toBeCloseTo(4 / 6);
+    expect(share("'")).toBe(0);
+    expect(share('-')).toBeCloseTo(1 / 6);
+    expect(share(',')).toBeCloseTo(1 / 6);
   });
 
   test('authors need enough different works, volumes of one work counting once', () => {

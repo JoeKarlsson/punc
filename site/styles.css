@@ -2360,6 +2360,49 @@ code {
   gap: var(--space-5);
 }
 
+/* A genre's fingerprint against the shelf average (fingerprintDiffHTML):
+   bars grow up or down from a midline, the points printed under each mark. */
+.fingerprint-diff .fp-slot {
+  grid-template-rows: var(--fp-height) auto auto;
+}
+
+.fp-track {
+  position: relative;
+}
+
+.fp-track::before {
+  content: '';
+  position: absolute;
+  inset: 50% -2px auto;
+  border-top: 1px solid var(--muted);
+}
+
+.fp-more,
+.fp-less {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.fp-more {
+  bottom: 50%;
+  background: var(--pink);
+  border-radius: 2px 2px 0 0;
+}
+
+.fp-less {
+  top: 50%;
+  background: var(--paper);
+  border-radius: 0 0 2px 2px;
+}
+
+.fp-points {
+  text-align: center;
+  font-size: max(12px, 0.6em);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
 .genre-name,
 .record-name,
 .compare-name {

@@ -31,7 +31,7 @@ await build({
 // The browser's own code, bundled for Node so the pages match what it draws.
 const analyzerPath = join(tmpdir(), `punc-site-analyze-${process.pid}.mjs`);
 await build({ entryPoints: [join(SITE, 'src/node-entry.ts')], bundle: true, platform: 'node', format: 'esm', outfile: analyzerPath });
-const { bookPageTitle, booksIndexHTML, cardHTML, perMille, toColumns, countsHTML, fingerprintHTML, markCounts, markShares, marksThroughBook, modernMarkCount, modernMedians, modernNumbers, modernPageHTML, modernShares, numbers: N, typeCoverHTML, TRACKED_MARKS, shelfPosition, SHELF_PAGE_SIZE, throughBookHTML } = await import(pathToFileURL(analyzerPath).href);
+const { bookPageTitle, booksIndexHTML, cardHTML, perMille, toColumns, countsHTML, fingerprintDiffHTML, fingerprintHTML, markCounts, markShares, marksThroughBook, modernMarkCount, modernMedians, modernNumbers, modernPageHTML, modernShares, numbers: N, typeCoverHTML, TRACKED_MARKS, shelfPosition, SHELF_PAGE_SIZE, throughBookHTML } = await import(pathToFileURL(analyzerPath).href);
 await rm(analyzerPath);
 
 // GitHub Pages can't send headers, so the policy rides in a meta tag, first in
@@ -560,10 +560,11 @@ const timelines = timelineMetrics
       </figure>`)
   .join('\n');
 
+const shelfAverage = N.averageShares(shelfNumbers.map(b => b.shares));
 const genrePrints = genres
   .map(genre => {
     const inGenre = shelfNumbers.filter(b => b.genres.includes(genre));
-    return `      <li><h3 class="genre-name">${escapeHTML(genre)}</h3><p class="genre-count">${inGenre.length} books</p>${fingerprintHTML(N.averageShares(inGenre.map(b => b.shares)), 'fingerprint fingerprint-large')}</li>`;
+    return `      <li><h3 class="genre-name">${escapeHTML(genre)}</h3><p class="genre-count">${inGenre.length} books</p>${fingerprintDiffHTML(N.averageShares(inGenre.map(b => b.shares)), shelfAverage)}</li>`;
   })
   .join('\n');
 

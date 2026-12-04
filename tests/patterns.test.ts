@@ -1,4 +1,4 @@
-import { fingerprintHTML, mapSVG, markCounts, markShares, marksThroughBook, niceAxis, shelfPosition, throughBookHTML, TRACKED_MARKS } from '../site/src/patterns';
+import { fingerprintDiffHTML, fingerprintHTML, mapSVG, markCounts, markShares, marksThroughBook, niceAxis, shelfPosition, throughBookHTML, TRACKED_MARKS } from '../site/src/patterns';
 
 const marks = (s: string) => [...s];
 
@@ -50,6 +50,16 @@ describe('punctuation markup', () => {
 
   test('markup escapes the quote marks it prints', () => {
     expect(fingerprintHTML(markShares(marks('"')))).toContain('<span class="fp-mark">&quot;</span>');
+  });
+
+  test('a fingerprint against a baseline grows each bar up for more and down for less, in points', () => {
+    const baseline = TRACKED_MARKS.map(() => 0.1);
+    // Commas 25 points over (past the ten-point reach), periods 4 under, the rest level
+    const shares = TRACKED_MARKS.map((_, i) => (i === 0 ? 0.35 : i === 1 ? 0.06 : 0.1));
+    const html = fingerprintDiffHTML(shares, baseline);
+    expect(html).toContain('<span class="fp-more" style="height:50.0%"></span></span><span class="fp-mark">,</span><span class="fp-points">+25</span>');
+    expect(html).toContain('<span class="fp-less" style="height:20.0%"></span></span><span class="fp-mark">.</span><span class="fp-points">−4</span>');
+    expect(html).toContain('aria-label="Against the shelf average: comma 25 points more, period 4 points less, double quote about the same');
   });
 });
 

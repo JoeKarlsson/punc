@@ -86,6 +86,23 @@ export function fingerprintHTML(shares: number[], className = 'fingerprint'): st
   return `<p class="${className}" role="img" aria-label="${escapeHTML(`Punctuation fingerprint: ${label}`)}">${slots}</p>`;
 }
 
+// A fingerprint as each mark's share against a baseline (the shelf's average),
+// in percentage points: pink above the line where a group uses more of a mark,
+// paper below where it uses less, the points printed under the mark. Ten
+// points either way reaches the top or bottom.
+const DIFF_SPAN = 0.1;
+export function fingerprintDiffHTML(shares: number[], baseline: number[], className = 'fingerprint fingerprint-large fingerprint-diff'): string {
+  const points = TRACKED_MARKS.map((_, i) => Math.round((shares[i]! - baseline[i]!) * 100));
+  const label = TRACKED_MARKS.map(({ name }, i) => `${name} ${points[i] === 0 ? 'about the same' : `${Math.abs(points[i]!)} points ${points[i]! > 0 ? 'more' : 'less'}`}`).join(', ');
+  const slots = TRACKED_MARKS.map(({ mark }, i) => {
+    const difference = shares[i]! - baseline[i]!;
+    const height = Math.min(Math.abs(difference) / DIFF_SPAN, 1) * 50;
+    const shown = points[i] === 0 ? '0' : `${points[i]! > 0 ? '+' : '−'}${Math.abs(points[i]!)}`;
+    return `<span class="fp-slot"><span class="fp-track"><span class="${difference >= 0 ? 'fp-more' : 'fp-less'}" style="height:${height.toFixed(1)}%"></span></span><span class="fp-mark">${escapeHTML(mark)}</span><span class="fp-points">${shown}</span></span>`;
+  }).join('');
+  return `<p class="${className}" role="img" aria-label="${escapeHTML(`Against the shelf average: ${label}`)}">${slots}</p>`;
+}
+
 // One row per mark: ten bars, one per tenth of the book, each row scaled to
 // its own peak (written beside it), so the shape of the change is what shows.
 // counts: each mark's total in the book (markCounts). A mark used fewer than

@@ -2,6 +2,10 @@
 
 Joe's verdicts on Punc's design and data, newest first. Read before changing what they cover.
 
+## 2026-12-04: genre fingerprints against the shelf average (option B)
+
+- **The Genres grid draws each genre's fingerprint as its difference from the whole shelf's**, in percentage points. Pink rises above the line where a genre uses more of a mark, white drops below where it uses less, and the points are printed under each mark. Joe chose B. Before, all twelve looked alike because commas and periods dominate every genre. Joe passed on option A (straight-scale fingerprints with values everywhere): it shrinks the small marks that tell books apart to slivers.
+
 ## 2026-12-04: Records are prose fiction only; the author test ignores quote and dash style
 
 - **The author test counts " and ' as one mark and -- as one dash.** Which quote mark a book uses, and whether it prints a dash as -- or as one mark, is up to the edition. In 860 of 2,456 books, -- doubles the dash share. Joe said to fix it. The hit rate barely moves (285 of 915 books, against 282 counted as printed), but Dickens goes from 0 of 24 books named to 7. Fingerprints, twins and the map still show the marks as printed.

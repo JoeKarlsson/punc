@@ -91,7 +91,7 @@ export function fingerprintHTML(shares: number[], className = 'fingerprint'): st
 // paper below where it uses less, the points printed under the mark. Ten
 // points either way reaches the top or bottom.
 const DIFF_SPAN = 0.1;
-export function fingerprintDiffHTML(shares: number[], baseline: number[], className = 'fingerprint fingerprint-large fingerprint-diff'): string {
+export function fingerprintDiffHTML(shares: number[], baseline: number[]): string {
   const points = TRACKED_MARKS.map((_, i) => Math.round((shares[i]! - baseline[i]!) * 100));
   const label = TRACKED_MARKS.map(({ name }, i) => `${name} ${points[i] === 0 ? 'about the same' : `${Math.abs(points[i]!)} points ${points[i]! > 0 ? 'more' : 'less'}`}`).join(', ');
   const slots = TRACKED_MARKS.map(({ mark }, i) => {
@@ -100,7 +100,7 @@ export function fingerprintDiffHTML(shares: number[], baseline: number[], classN
     const shown = points[i] === 0 ? '0' : `${points[i]! > 0 ? '+' : '−'}${Math.abs(points[i]!)}`;
     return `<span class="fp-slot"><span class="fp-track"><span class="${difference >= 0 ? 'fp-more' : 'fp-less'}" style="height:${height.toFixed(1)}%"></span></span><span class="fp-mark">${escapeHTML(mark)}</span><span class="fp-points">${shown}</span></span>`;
   }).join('');
-  return `<p class="${className}" role="img" aria-label="${escapeHTML(`Against the shelf average: ${label}`)}">${slots}</p>`;
+  return `<p class="fingerprint fingerprint-large fingerprint-diff" role="img" aria-label="${escapeHTML(`Against the shelf average: ${label}`)}">${slots}</p>`;
 }
 
 // One row per mark: ten bars, one per tenth of the book, each row scaled to

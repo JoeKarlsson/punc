@@ -784,6 +784,14 @@ await writePage({
   body: await fragment('about.html'),
   script: 'page.js',
   sources: ['site/pages/about.html', 'site/figures'],
+  structuredData: {
+    '@type': 'AboutPage',
+    name: 'About Punc',
+    url: `${SITE_URL}about.html`,
+    description: 'The artist statement behind Punc, how it works, and where the books come from.',
+    about: WEBSITE,
+    author: AUTHOR,
+  },
 });
 
 await writePage({
@@ -797,6 +805,16 @@ await writePage({
 ${booksIndexHTML([...books, ...modern], './')}
 </article>`,
   script: 'page.js',
+  structuredData: {
+    '@type': 'CollectionPage',
+    name: 'Every book on the shelf, A to Z',
+    url: `${SITE_URL}books/`,
+    description: `All ${fmt(books.length + modern.length)} books on Punc's shelf by title.`,
+    isPartOf: WEBSITE,
+    author: AUTHOR,
+    // The count, not every entry: the page lists thousands of books, each marked up on its own page.
+    mainEntity: { '@type': 'ItemList', numberOfItems: books.length + modern.length, itemListOrder: 'https://schema.org/ItemListOrderAscending' },
+  },
 });
 
 const TRACKED_ORDER = TRACKED_MARKS.map(({ mark, name }) => `${mark} (${name})`).join(', ');

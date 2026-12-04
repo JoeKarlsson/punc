@@ -581,6 +581,11 @@ test('pages declare a dark color scheme, the sitemap lists them, and the 404 pag
   expect(sitemap).toContain('<loc>https://punc.joekarlsson.com/books/ulysses/</loc>');
   expect(sitemap).not.toContain('404');
 
+  const ldJSON = async () => JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '');
+  expect(await ldJSON()).toMatchObject({ '@type': 'AboutPage', about: { '@type': 'WebSite', name: 'Punc' } });
+  await page.goto('books/');
+  expect(await ldJSON()).toMatchObject({ '@type': 'CollectionPage', mainEntity: { '@type': 'ItemList' } });
+
   await page.goto('404.html');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await expect(page.locator('base')).toHaveAttribute('href', '/');

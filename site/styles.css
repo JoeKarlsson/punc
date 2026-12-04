@@ -313,6 +313,10 @@ main {
   margin: 0;
 }
 
+.pick-404 {
+  margin-top: var(--space-7);
+}
+
 /* Phones show four, two rows of two, so the scanner is still a scroll away */
 @media (max-width: 899px) {
   .pick-shelf > li:nth-child(n + 5) {

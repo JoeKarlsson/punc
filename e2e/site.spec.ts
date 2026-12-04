@@ -263,6 +263,12 @@ test('the 404 page offers the closest real page', async ({ page }) => {
   const notFound = readFileSync('site-dist/404.html', 'utf8');
   await page.route('**/books/moby-dik/', route => route.fulfill({ status: 404, contentType: 'text/html', body: notFound }));
   await page.goto('books/moby-dik/');
+  // The most read books, dithered like the front page's (option A, DECISIONS.md 2026-12-04)
+  const mostRead = page.locator('.pick-404 .pick-shelf .cover');
+  await expect(mostRead).toHaveCount(6);
+  await expect(mostRead.first().locator('a')).toHaveAttribute('href', 'books/pride-and-prejudice/');
+  await expect(mostRead.first().locator('.poster-art')).toBeVisible();
+  await expect(page.locator('.pick-404 .pick-all')).toHaveText(`All ${shelfSize.toLocaleString('en-US')} books`);
   await expect(page.locator('#closest-page')).toHaveText('Did you mean Moby-Dick?');
   await page.locator('#closest-page a').click();
   await expect(page).toHaveURL(/books\/moby-dick\/$/);

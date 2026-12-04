@@ -366,6 +366,8 @@ const scannerOpenings = JSON.parse(await readFile(join(SITE, 'scanner-openings.j
 });
 
 const PICK_SIZE = 6;
+// The front page's "Pick a book" row and the 404's "The most read" row
+const pickCards = shelfOrder.slice(0, PICK_SIZE).map((book, i) => cardHTML(book, i)).join('\n');
 const indexBody = (await fragment('index.html'))
   .replace('<!--SCANNEROPENINGS-->', () => JSON.stringify(scannerOpenings).replace(/</g, '\\u003c'))
   .replace('<!--SCANNERTEXT-->', () => escapeHTML(scannerOpenings[0].text))
@@ -373,7 +375,7 @@ const indexBody = (await fragment('index.html'))
   .replace('<!--SHELF-->', shelfOrder.slice(0, SHELF_PAGE_SIZE).map((book, i) => cardHTML(book, i)).join('\n'))
   // A row of the most-read books under the headline, so a first visit sees books on its first screen
   // (2026-11-27: the shelf started below the fold and 10% of front-page visits opened a book).
-  .replace('<!--PICK-->', shelfOrder.slice(0, PICK_SIZE).map((book, i) => cardHTML(book, i)).join('\n'))
+  .replace('<!--PICK-->', () => pickCards)
   .replace('<!--BOOKCOUNT-->', fmt(books.length + modern.length))
   .replace('<!--GENRES-->', genres.map(g => `<option>${escapeHTML(g)}</option>`).join(''));
 await writePage({
@@ -847,11 +849,21 @@ await writePage({
   nav: null,
   title: 'Not on the shelf · Punc',
   description: 'There is no page at this address.',
+  // The most read books, so a dead link still lands next to a book (option A, DECISIONS.md 2026-12-04)
   body: `<article class="about">
   <h1 class="page-title">Not on the shelf</h1>
-  <p>There's no page at this address. Try <a href="./">the shelf</a> or <a href="read.html">read your own</a>.</p>
+  <p>There's no page at this address. Try one of the most read books instead, or <a href="read.html">read your own</a>.</p>
   <p id="closest-page" hidden></p>
-</article>`,
+</article>
+<section class="pick pick-404" aria-labelledby="pick-heading">
+  <div class="pick-head">
+    <h2 id="pick-heading" class="section-title">The most read</h2>
+    <a class="pick-all" href="./#shelf-heading">All ${fmt(books.length + modern.length)} books</a>
+  </div>
+  <ul class="shelf pick-shelf">
+${pickCards}
+  </ul>
+</section>`,
   script: 'page.js',
   notFound: true,
 });

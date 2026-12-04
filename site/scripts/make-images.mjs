@@ -65,7 +65,8 @@ const { cardHTML, shelfBooksFrom } = await import(pathToFileURL(cardModulePath).
 await rm(cardModulePath);
 const readDist = async file => JSON.parse(await readFile(join(DIST, file), 'utf8'));
 const shelfBooks = shelfBooksFrom(await readDist('shelf-index.json'), await readDist('shelf-faces.json'));
-const shelfCards = shelfBooks.map((book, i) => cardHTML(book, i));
+// Modern book pages share og.png (build.mjs gives only Gutenberg pages a card).
+const shelfCards = shelfBooks.filter(book => book.modern === null).map((book, i) => cardHTML(book, i));
 const bookCardPage = card => {
   const slug = card.match(/href="books\/([^/]+)\//)[1];
   const title = card.match(/<span class="cover-title">([\s\S]*?)<\/span>/)[1];
@@ -108,7 +109,9 @@ const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 const server = createServer(async (req, res) => {
   try {
     const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^\/+/, '');
-    const body = await readFile(join(DIST, path));
+    let body = await readFile(join(DIST, path));
+    // The site's fonts are font-display: optional, which can leave a fresh page in the fallbacks for good; a card must wait for them.
+    if (path === 'styles.css') body = body.toString().replaceAll('font-display: optional', 'font-display: block');
     res.writeHead(200, { 'Content-Type': TYPES[extname(path)] ?? 'application/octet-stream' });
     res.end(body);
   } catch {
@@ -116,6 +119,22 @@ const server = createServer(async (req, res) => {
   }
 }).listen(0);
 const { port } = server.address();
+
+// The font Chrome actually drew each element in: document.fonts can report a
+// font loaded while the page still shows the fallback.
+const requireFonts = async page => {
+  await page.evaluate(() => document.fonts.ready);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('DOM.enable');
+  await cdp.send('CSS.enable');
+  const { root } = await cdp.send('DOM.getDocument');
+  for (const [selector, family] of [['.wordmark', 'Anton'], ['.url', 'Fraunces']]) {
+    const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector });
+    const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+    if (!fonts.some(font => font.familyName === family)) throw new Error(`${page.url()}: ${selector} drawn in ${fonts.map(f => f.familyName).join(', ')}, not ${family}`);
+  }
+  await cdp.detach();
+};
 
 const browser = await chromium.launch();
 try {
@@ -128,7 +147,7 @@ try {
     await writeFile(join(DIST, '_share-book.html'), html);
     await page.goto(`http://localhost:${port}/_share-book.html`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !document.querySelector('img[data-poster]') || document.querySelector('.poster-art'));
-    await page.evaluate(() => document.fonts.ready);
+    await requireFonts(page);
     // Long titles shrink until they leave room for the byline and the fingerprint.
     await page.evaluate(() => {
       const title = document.querySelector('.book-title');
@@ -146,7 +165,7 @@ try {
     await page.goto(`http://localhost:${port}/_share.html`, { waitUntil: 'networkidle' });
     await page.evaluate(name => name && document.body.classList.add(name), bodyClass);
     await page.waitForFunction(n => document.querySelectorAll('.poster-art').length === n, SHARE_BOOKS.length);
-    await page.evaluate(() => document.fonts.ready);
+    await requireFonts(page);
     await page.screenshot({ path: join(STATIC, file) });
     await page.close();
   }

@@ -2,6 +2,10 @@
 
 Joe's verdicts on Punc's design and data, newest first. Read before changing what they cover.
 
+## 2026-12-04: the 404 lists the most read books (option A)
+
+- **The 404 page shows "The most read": the front page's six dithered posters (four on a phone), in the shelf's "Most read" order, with a link to all the books.** The "Did you mean" line stays. Joe chose A over B (two numbered top-eight lists with fingerprints, which read like the numbers page) and C (a ransom-note headline with the books as their opening punctuation). Mockups in `.mockups/404-popular/`.
+
 ## 2026-12-04: genre fingerprints against the shelf average (option B)
 
 - **The Genres grid draws each genre's fingerprint as its difference from the whole shelf's**, in percentage points. Pink rises above the line where a genre uses more of a mark, white drops below where it uses less, and the points are printed under each mark. Joe chose B. Before, all twelve looked alike because commas and periods dominate every genre. Joe passed on option A (straight-scale fingerprints with values everywhere): it shrinks the small marks that tell books apart to slivers.

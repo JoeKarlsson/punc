@@ -55,6 +55,8 @@ for (const [i, entry] of manifest.entries()) {
   if (usedVolumes.has(entry.htid)) continue;
   usedVolumes.add(entry.htid);
   if (onGutenberg.has(`${slugify(entry.title)} ${surname(entry.author)}`)) { console.log(`skip ${entry.title}: on the Gutenberg shelf`); continue; }
+  // Wikidata files some play collections as novels (Four Farcical Plays).
+  if (/\bPlays$/.test(entry.title)) { console.log(`skip ${entry.title}: plays, not a novel`); continue; }
   // A title another book already has gets its year: Gutenberg's Ulysses keeps "ulysses".
   let slug = slugify(entry.title);
   if (taken.has(slug)) slug = `${slug}-${entry.first_published}`;

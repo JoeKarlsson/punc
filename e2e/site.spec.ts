@@ -420,6 +420,18 @@ test('every shelf card has a fingerprint', async ({ page }) => {
   await expect(page.locator('#shelf .cover .fingerprint')).toHaveCount(72);
 });
 
+test('keyboard focus shows on the pink paper panel', async ({ page }) => {
+  await page.goto('numbers.html');
+  const button = page.locator('.paper-panel .paper-panel-button');
+  // Reached by Tab, so the browser treats it as keyboard focus.
+  await button.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(button).toBeFocused();
+  // The global pink ring is invisible on the pink panel; it must be ink.
+  await expect(button).toHaveCSS('outline-color', 'rgb(0, 0, 0)');
+});
+
 test('the map places every book, with a tooltip and a table', async ({ page }) => {
   await page.goto('numbers.html');
   const dots = page.locator('.shelf-map a[data-tip]');

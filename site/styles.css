@@ -2093,6 +2093,11 @@ code {
   color: var(--ink);
 }
 
+/* The global pink ring would vanish against the pink panel; ink, like the footer's */
+.paper-panel :focus-visible {
+  outline-color: var(--ink);
+}
+
 .paper-panel-title {
   display: block;
   margin: 0 0 var(--space-2);

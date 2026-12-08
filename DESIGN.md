@@ -95,7 +95,7 @@ Headings and cover labels use `text-wrap: balance`; paragraphs `text-wrap: prett
 | Author pick | paper text, no box | name turns pink | `scale: 0.97` | pink outline | n/a |
 | Author pick, selected | pink fill, ink text | same | `scale: 0.97` | pink outline | n/a |
 | Copy button | label crossfades to "Copied" with 2px blur and a 1.06 pulse | as its base button | as base | pink outline | n/a |
-| Paper panel button | ink fill, pink Anton caps, min 44px | not styled | not styled | pink outline on a pink panel (see Known gaps) | n/a |
+| Paper panel button | ink fill, pink Anton caps, min 44px | not styled | not styled | 3px ink outline (links inside the pink panel, like the footer) | n/a |
 
 ### Cards
 
@@ -104,7 +104,7 @@ Headings and cover labels use `text-wrap: balance`; paragraphs `text-wrap: prett
 | Shelf cover | 2:3 pink poster, dithered art, tape, ink marks strip, ink title label, chalk author sticker, tilted | `scale(1.03)` over 220ms | not styled | same scale via `:focus-within`, plus pink outline | n/a |
 | Modern type cover | pink with hatching, title and author labels only | as shelf cover | not styled | as shelf cover | n/a |
 | Book poster | 2deg tilt, chalk "source" sticker | `scale(1.02)` | not styled | same scale | n/a |
-| Tile | image, pink number, Anton name, text | name and underlined words turn pink | not styled | 3px pink outline, 6px offset | n/a |
+| Tile | image, pink number, Anton name, text | name and underlined words turn pink | not styled | 3px pink outline, 6px offset (paper on the About paper tile) | n/a |
 | Record | tilted cover, bold title, pink Anton number | title pink | not styled | title pink | n/a |
 
 ### Inputs
@@ -166,7 +166,6 @@ From the code:
 
 - `.button`, the shelf search and selects, and the paste textarea have no disabled style.
 - Inputs and textarea have no hover style; their focus is the global pink outline, which sits right under the 3px pink bottom border.
-- **Focus on the numbers page paper panel is invisible**: `.paper-panel` is pink, and its links (`.paper-panel-button` and the blog link) get the global 3px pink outline with a 3px offset, inside the pink panel. Only the About page's `.paper-panel-tile` overrides it to paper.
 - The paper panel's links have no hover change (`.paper-panel a` overrides the global `a:hover`, and `.paper-panel-button` has none).
 - `.chart-line-thin` `#555555` on black is about 2.8:1, under the 3:1 non-text contrast guideline.
 - Pressed (`:active`) states exist only on buttons, the pager and author picks; links and cards have none.

@@ -12,8 +12,8 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ANALYSIS = HERE.parent.parent / "analysis"
 sys.path[:0] = [str(HERE.parent)]
-from list_sample_books import book_for, sample_items  # noqa: E402
-from reanalysis import TRANSLATED_SAMPLE_BOOKS, dedupe, glue_rates, load_books, share  # noqa: E402
+from list_sample_books import book_for, sample_items  # noqa: E402  needs the sys.path insert above (run as a script)
+from reanalysis import TRANSLATED_SAMPLE_BOOKS, dedupe, glue_rates, load_books, share  # noqa: E402  needs the sys.path insert above (run as a script)
 
 
 def kappa(x, y):

@@ -23,10 +23,10 @@ import statistics
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "analysis"))
-from textmeasures import WORD, counts, dash_runs, fold, split_quotes, strict_stops  # noqa: E402
-from list_sample_books import book_for, sample_items  # noqa: E402
-from reanalysis import TRANSLATED_SAMPLE_BOOKS, dedupe, glue_rates, load_books, period
-from reanalysis import share as csv_share  # noqa: E402
+from textmeasures import WORD, counts, dash_runs, fold, split_quotes, strict_stops  # noqa: E402  needs the sys.path insert above (run as a script)
+from list_sample_books import book_for, sample_items  # noqa: E402  needs the sys.path insert above (run as a script)
+from reanalysis import TRANSLATED_SAMPLE_BOOKS, dedupe, glue_rates, load_books, period  # noqa: E402  needs the sys.path insert above (run as a script)
+from reanalysis import share as csv_share  # noqa: E402  needs the sys.path insert above (run as a script)
 
 GLUE = (36 / 50, 19 / 32)  # English-original glue rates for ; and : (reanalysis.py)
 

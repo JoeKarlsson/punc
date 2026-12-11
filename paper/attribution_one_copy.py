@@ -18,8 +18,8 @@ import statistics
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "analysis"))
-from punc_common import MARKS, NOT_AUTHOR, authors_with_works, guess_authors, load  # noqa: E402
-from reanalysis import work_key  # noqa: E402
+from punc_common import MARKS, NOT_AUTHOR, authors_with_works, guess_authors, load  # noqa: E402  needs the sys.path insert above (run as a script)
+from reanalysis import work_key  # noqa: E402  needs the sys.path insert above (run as a script)
 
 
 def one_copy_per_work(books):

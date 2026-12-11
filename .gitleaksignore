@@ -1,0 +1,11 @@
+# Keys in old commits, checked 2026-12-11. History is public, so these are known, not hidden.
+
+# IndexNow key: public by design, served at punc.joekarlsson.com/<key>.txt
+06dbb3ac4782df89c32b673e73a2f8adf9787c6d:.github/workflows/ci.yml:generic-api-key:257
+3f054fad0965ec8e744b0ce8dbcc1651b5f0f931:.github/workflows/pages.yml:generic-api-key:58
+98164a6b0983040653ea84b963a444ef8861ddcd:.github/workflows/pages.yml:generic-api-key:63
+
+# Coveralls repo token from 2016: belongs to the co-author's Coveralls repo (sgnl/punc), so only
+# they can regenerate it. It can only post coverage numbers to that old page. Kept known by
+# Joe's call 2026-12-11.
+8cb948f8a651e0097a23f0e3c7c93bcda34a516d:.travis.yml:generic-api-key:5

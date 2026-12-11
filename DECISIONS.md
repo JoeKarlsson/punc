@@ -5,6 +5,7 @@ Joe's verdicts on Punc's design and data, newest first. Read before changing wha
 ## 2026-12-11: homepage gets the longer intro, mockup A, Joe
 
 - **The front page intro says why the punctuation is worth looking at**: a comma means take a breath, a period means stop, so without the words you see the book's rhythm. Chosen over A plus four book links in the intro (B), which pushed the first books off a phone's first screen. Why: Google crawled the front page but still hadn't indexed it two weeks after an indexing request; the longer intro gives the page more text of its own. On a phone the tops of the first two books still show on the first screen. Mockups in `.mockups/homepage-intro/`.
+- **Keep it on short laptop screens too.** The longer intro pushes the first cover below the first screen at 1280x720 (none shows) and 1366x768 (13% shows), against the 2026-11-27 "books under the headline" call. Joe kept mockup A as is. Revisit only if Plausible shows fewer front-page book opens.
 
 ## 2026-12-04: the 404 lists the most read books (option A)
 

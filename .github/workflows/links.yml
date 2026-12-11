@@ -1,0 +1,37 @@
+name: links
+
+# A link to another site (a book's Project Gutenberg page, a source on the about page) can die between commits,
+# so this runs weekly on the built site and fails the run, which emails Joe. It doesn't gate deploys: a push can't
+# break someone else's site.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # no container: lychee-action runs its script from the host's action path, which a container job can't see
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The sitemap's lastmod dates come from git history. Trees only, no
+          # old file contents (the full history is about 850 MB).
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run site:build
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --no-progress --config .lychee.toml --root-dir ${{ github.workspace }}/site-dist site-dist
+          # unauthenticated github.com checks get 503s
+          token: ${{ secrets.GITHUB_TOKEN }}

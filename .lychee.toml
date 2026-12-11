@@ -1,0 +1,22 @@
+# Links to other sites only: the Playwright suite already checks this site's own pages.
+scheme = ["https", "http"]
+max_concurrency = 8
+max_retries = 3
+retry_wait_time = 5
+exclude = [
+  # this site's own absolute links (canonical, share text): the browser tests cover its pages
+  "^https://punc\\.joekarlsson\\.com/",
+  # share buttons on all 8,848 pages: compose forms that need a signed-in person, not pages to check
+  "^https://bsky\\.app/intent/",
+  "^https://news\\.ycombinator\\.com/submitlink",
+  "^https://www\\.linkedin\\.com/sharing/",
+  "^https://www\\.reddit\\.com/submit",
+  "^https://www\\.threads\\.net/intent/",
+  "^https://x\\.com/intent/",
+  # HathiTrust volumes: the handle redirects to babel.hathitrust.org, which answers every script with a Cloudflare
+  # challenge (403, cf-mitigated: challenge), so all 12,774 failed (checked 2026-12-11)
+  "^https://hdl\\.handle\\.net/2027/",
+  "^https://babel\\.hathitrust\\.org/",
+  # Cloudflare answers 403 to scripts on this one source page (checked 2026-12-11)
+  "^https://www\\.c82\\.net/",
+]

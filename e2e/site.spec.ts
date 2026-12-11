@@ -621,7 +621,7 @@ test('a book page shares its own card and describes the book for search engines'
 // 50 of each keeps the scans from growing with the shelf.
 async function expectNoAxeViolations(page: Page, where: string) {
   const { violations } = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
     .exclude('svg a:nth-of-type(n+51)')
     .exclude('.map-table tbody tr:nth-child(n+51)')
     .analyze();

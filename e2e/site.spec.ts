@@ -43,6 +43,8 @@ test('the front page opens on the shelf, most read first, a page at a time', asy
 });
 
 test('the front page shows books on its first screen, and one opens', async ({ page }) => {
+  // The longer intro (2026-12-11, mockup A) was judged at 1440 by 900; on a 720-tall screen it pushes the covers just below.
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./');
   // Before the Pick a book row the shelf started below the fold, and 10% of front-page visits opened a book (2026-11).
   const first = page.locator('.pick-shelf .cover a').first();

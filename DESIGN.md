@@ -158,6 +158,7 @@ From `DECISIONS.md`:
 - **Do** fold Authors' method under "How this was tested" (2026-12-03, option C).
 - **Do** draw genre fingerprints as the difference from the shelf average, pink up and white down, points printed under each mark (2026-12-04, option B).
 - **Do** put the six most-read posters on the 404 page (four on phones) with the "Did you mean" line (2026-12-04, option A).
+- **Do** keep the front page lede at the longer intro (comma, period, the book's rhythm); don't add book links to it, which push the first covers off a phone's first screen (2026-12-11, mockup A).
 - **Don't** add a Popularity section to the numbers page (2026-12-03).
 - **Don't** put modern books on the map or in the twins (2026-11-22).
 - **Don't** ship book texts in git or on the site; only marks and measures (2026-11-21).

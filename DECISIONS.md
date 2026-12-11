@@ -2,6 +2,10 @@
 
 Joe's verdicts on Punc's design and data, newest first. Read before changing what they cover.
 
+## 2026-12-11: homepage gets the longer intro, mockup A, Joe
+
+- **The front page intro says why the punctuation is worth looking at**: a comma means take a breath, a period means stop, so without the words you see the book's rhythm. Chosen over A plus four book links in the intro (B), which pushed the first books off a phone's first screen. Why: Google crawled the front page but still hadn't indexed it two weeks after an indexing request; the longer intro gives the page more text of its own. On a phone the tops of the first two books still show on the first screen. Mockups in `.mockups/homepage-intro/`.
+
 ## 2026-12-04: the 404 lists the most read books (option A)
 
 - **The 404 page shows "The most read": the front page's six dithered posters (four on a phone), in the shelf's "Most read" order, with a link to all the books.** The "Did you mean" line stays. Joe chose A over B (two numbered top-eight lists with fingerprints, which read like the numbers page) and C (a ransom-note headline with the books as their opening punctuation). Mockups in `.mockups/404-popular/`.

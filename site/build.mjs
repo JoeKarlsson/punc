@@ -792,7 +792,7 @@ const EDITION_REDIRECTS = {
 const shelfSlugs = new Set(catalog.map(b => b.slug));
 for (const [from, to] of Object.entries(EDITION_REDIRECTS)) {
   if (shelfSlugs.has(from) || !shelfSlugs.has(to)) throw new Error(`EDITION_REDIRECTS: ${from} -> ${to} needs ${from} off the shelf and ${to} on it`);
-  const target = `${SITE_URL}books/${to}/`;
+  const target = `/books/${to}/`;
   await mkdir(join(OUT, 'books', from), { recursive: true });
   await writeFile(
     join(OUT, 'books', from, 'index.html'),
@@ -803,7 +803,7 @@ for (const [from, to] of Object.entries(EDITION_REDIRECTS)) {
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta http-equiv="refresh" content="0; url=${target}">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="${target}">
+<link rel="canonical" href="${SITE_URL}books/${to}/">
 <title>Moved · Punc</title>
 </head>
 <body>

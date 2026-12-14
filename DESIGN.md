@@ -139,6 +139,7 @@ All media queries are max-width (desktop first) in `site/styles.css`; the gutter
 - **Scanner** (`site/src/scanner.ts`): reads an opening word by word, read words fade to `#1f1f1f`, marks light pink with pink tag boxes and a mono readout, then gathers the marks into one line.
 - **Charts and map** (`site/src/numbers.ts`): pink dots with 1.5px ink stroke on `--surface-line` grids, paper median lines 3px, modern decade line 4px pink over a 9px ink outline, map dots pink at 55% opacity, labels paper with a 6px ink halo.
 - **Next grid**: one pink in six steps from ink to `--pink`.
+- **Off the shelf note** (`.retired-note`, `.retired-tape`): on the page of a book that left the shelf, in the author section's place under the fingerprint. A chalk-on-ink tape label tilted -1.5deg, then one muted line saying when it dropped out and that it isn't in the numbers.
 
 ## 8. Motion
 
@@ -159,6 +160,7 @@ From `DECISIONS.md`:
 - **Do** draw genre fingerprints as the difference from the shelf average, pink up and white down, points printed under each mark (2026-12-04, option B).
 - **Do** put the six most-read posters on the 404 page (four on phones) with the "Did you mean" line (2026-12-04, option A).
 - **Do** keep the front page lede at the longer intro (comma, period, the book's rhythm); don't add book links to it, which push the first covers off a phone's first screen (2026-12-11, mockup A).
+- **Do** keep a book's page when it leaves the shelf, with the "Off the shelf" tape and one muted line under the fingerprint; don't put a sticker on the cover (2026-12-14, option A).
 - **Don't** add a Popularity section to the numbers page (2026-12-03).
 - **Don't** put modern books on the map or in the twins (2026-11-22).
 - **Don't** ship book texts in git or on the site; only marks and measures (2026-11-21).

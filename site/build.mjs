@@ -3,7 +3,7 @@
 // writes one page per book, and wraps each page in the shared layout.
 // The shelf itself comes from site/scripts/fetch-books.mjs.
 import { build } from 'esbuild';
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -110,21 +110,17 @@ const shelfNumbers = [];
 const authorTestPrints = new Map();
 const clusters = new Map();
 const nextMarkGrids = [];
-for (const meta of catalog) {
-  const marksPath = join(SITE, 'marks', `${meta.slug}.json.gz`);
+const readMarks = async slug => {
+  const marksPath = join(SITE, 'marks', `${slug}.json.gz`);
   if (!existsSync(marksPath)) throw new Error(`${marksPath} is missing; run site/scripts/analyze-books.mjs`);
   const record = JSON.parse(gunzipSync(await readFile(marksPath)).toString('utf8'));
-  const book = { ...record, marks: Array.from(record.marks) };
-  shelfNumbers.push(N.bookNumbers(book, meta));
-  authorTestPrints.set(meta.slug, N.authorTestShares(book.marks, book.dashes));
-  for (const [cluster, count] of book.clusters) {
-    const seen = clusters.get(cluster) ?? { count: 0, books: 0 };
-    clusters.set(cluster, { count: seen.count + count, books: seen.books + 1 });
-  }
-  nextMarkGrids.push(N.nextMarkShares(book.marks));
+  return { ...record, marks: Array.from(record.marks) };
+};
+// What a book page shows, from the book's catalog entry and its marks.
+const pageData = (meta, book) => {
   // A stretch from a tenth of the way in, past the title page and contents.
   const start = Math.floor(book.marks.length * 0.1);
-  books.push({
+  return {
     ...meta,
     byline: meta.published ? `${meta.author}, ${meta.published}` : meta.author,
     authorSort: meta.author.split(' ').at(-1),
@@ -140,8 +136,24 @@ for (const meta of catalog) {
     countsList: countsHTML(book.counts),
     throughBook: throughBookHTML(marksThroughBook(book.marks), markCounts(book.marks)),
     ...shelfPosition(book.marks),
-  });
+  };
+};
+for (const meta of catalog) {
+  const book = await readMarks(meta.slug);
+  shelfNumbers.push(N.bookNumbers(book, meta));
+  authorTestPrints.set(meta.slug, N.authorTestShares(book.marks, book.dashes));
+  for (const [cluster, count] of book.clusters) {
+    const seen = clusters.get(cluster) ?? { count: 0, books: 0 };
+    clusters.set(cluster, { count: seen.count + count, books: seen.books + 1 });
+  }
+  nextMarkGrids.push(N.nextMarkShares(book.marks));
+  books.push(pageData(meta, book));
 }
+// Books that left the shelf keep their pages, out of the shelf and the numbers
+// (site/retired.json, written by site/scripts/fetch-books.mjs).
+const retired = JSON.parse(await readFile(join(SITE, 'retired.json'), 'utf8'));
+const retiredBooks = [];
+for (const meta of retired) retiredBooks.push(pageData(meta, await readMarks(meta.slug)));
 const byRank = [...books].sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity));
 const genres = [...new Set(books.flatMap(b => b.genres))].sort();
 
@@ -441,12 +453,19 @@ const authorSection = book => {
 };
 
 const missingShareImages = [];
-for (const book of books) {
+const monthYear = date => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+// A book that left the shelf says so under its head, in place of the twin and
+// author sections, which compare it with the shelf it's no longer on. A book
+// taken off for another reason than downloads carries its own first sentence (why).
+const retiredNote = ({ left, why }) =>
+  `<p class="retired-note"><span class="retired-tape">Off the shelf</span> ${why ?? `It dropped out of Gutenberg's most-read books in ${monthYear(left)}, so it isn't in the numbers.`} Its marks stay here.</p>`;
+async function writeBookPage(book) {
+  const left = book.left ?? null;
   const poster = book.cover
     ? `    <a class="book-poster poster" href="https://www.gutenberg.org/ebooks/${book.id}" target="_blank" rel="noopener noreferrer" aria-label="On Gutenberg: ${escapeHTML(book.title)} (opens in a new tab)"><img data-poster src="covers/${book.slug}.jpg" alt=""><span class="poster-source" aria-hidden="true">On Gutenberg</span></a>`
     : '';
   const shareImage = `share/${book.slug}.png`;
-  if (!existsSync(join(SITE, shareImage))) missingShareImages.push(book.slug);
+  if (!left && !existsSync(join(SITE, shareImage))) missingShareImages.push(book.slug);
   // Search results cut descriptions at about 160 characters; long titles lose
   // the last clause, then the author, then the end of the title.
   const removed = `${book.author}'s ${book.title}${book.published ? ` (${book.published})` : ''} with every word removed. ${fmt(book.marks)} punctuation marks are left`;
@@ -485,7 +504,7 @@ for (const book of books) {
       // Book pages have no upload box.
       .replace(/<section id="upload"[\s\S]*?<\/section>\n*/, '')
       .replace('<!--POSTER-->', poster)
-      .replace('<!--AUTHOR-->', authorSection(book))
+      .replace('<!--AUTHOR-->', left ? retiredNote(book) : authorSection(book))
       .replace('<article id="book" class="book" hidden>', '<article id="book" class="book">')
       .replace('<h1 id="book-title" class="book-title"></h1>', `<h1 id="book-title" class="book-title${book.title.length > 40 || book.title.split(/[\s\-—]+/).some(w => w.length > 14) ? ' book-title-long' : ''}">${escapeHTML(book.title)}</h1>`)
       .replace('<p id="book-byline" class="book-byline"></p>', `<p id="book-byline" class="book-byline">${escapeHTML(book.byline)}</p>`)
@@ -494,11 +513,13 @@ for (const book of books) {
       .replace('<dd id="stat-top" class="serif-mark"></dd>', `<dd id="stat-top" class="serif-mark">${escapeHTML(book.topMark)}</dd>`)
       .replace('<div id="through-book"></div>', `<div id="through-book">${book.throughBook}</div>`)
       .replace('<ol id="counts" class="counts"></ol>', `<ol id="counts" class="counts">${book.countsList}</ol>`)
-      .replace('<div id="book-fingerprint" class="book-fingerprint"></div>', `<div id="book-fingerprint" class="book-fingerprint">${book.fingerprintLarge}<p class="fp-caption">Its punctuation fingerprint: each mark's share, on the same square-root scale as every book on the shelf, so small marks still show.</p>${twinLine(book)}</div>`),
+      .replace('<div id="book-fingerprint" class="book-fingerprint"></div>', `<div id="book-fingerprint" class="book-fingerprint">${book.fingerprintLarge}<p class="fp-caption">Its punctuation fingerprint: each mark's share, on the same square-root scale as every book on the shelf, so small marks still show.</p>${left ? '' : twinLine(book)}</div>`),
     script: 'reader.js',
     dataset: { slug: book.slug, title: book.title, byline: book.byline },
   });
 }
+for (const book of books) await writeBookPage(book);
+for (const book of retiredBooks) await writeBookPage(book);
 
 // Modern book pages: counts only, so no reader.js (site/src/modern-page.ts).
 // The modern shelf is novels, so it's set against the Gutenberg novels, not every book.
@@ -779,19 +800,17 @@ await writeFile(
 `
 );
 
-// Other editions that had their own page before REPEAT_EDITIONS (site/scripts/fetch-books.mjs)
-// folded them into the edition on the shelf; Google still asks for the old pages.
-const EDITION_REDIRECTS = {
-  'adventures-of-huckleberry-finn-chapters-01-to-05': 'adventures-of-huckleberry-finn',
-  'adventures-of-sherlock-holmes': 'the-adventures-of-sherlock-holmes',
-  'gullivers-travels-into-several-remote-regions-of-the-world': 'gullivers-travels',
-  'oliver-twist-vol-1-of-3': 'oliver-twist',
-  'oliver-twist-vol-2-of-3': 'oliver-twist',
-  'the-life-and-opinions-of-tristram-shandy-gentleman': 'tristram-shandy',
-};
+// Old book addresses that forward to a page: other editions REPEAT_EDITIONS folded
+// into one on the shelf, and books whose slug changed (site/scripts/fetch-books.mjs
+// adds those). Google still asks for the old pages.
+const redirects = JSON.parse(await readFile(join(SITE, 'redirects.json'), 'utf8'));
 const shelfSlugs = new Set(catalog.map(b => b.slug));
-for (const [from, to] of Object.entries(EDITION_REDIRECTS)) {
-  if (shelfSlugs.has(from) || !shelfSlugs.has(to)) throw new Error(`EDITION_REDIRECTS: ${from} -> ${to} needs ${from} off the shelf and ${to} on it`);
+const retiredSlugs = new Set(retired.map(b => b.slug));
+for (const slug of retiredSlugs) {
+  if (shelfSlugs.has(slug) || modernSlugs.has(slug) || slug in redirects) throw new Error(`site/retired.json: ${slug} is also on the shelf or a redirect`);
+}
+for (const [from, to] of Object.entries(redirects)) {
+  if (shelfSlugs.has(from) || modernSlugs.has(from) || !(shelfSlugs.has(to) || retiredSlugs.has(to))) throw new Error(`site/redirects.json: ${from} -> ${to} needs ${from} without a page of its own and ${to} with one`);
   const target = `/books/${to}/`;
   await mkdir(join(OUT, 'books', from), { recursive: true });
   await writeFile(
@@ -905,8 +924,19 @@ ${pickCards}
 
 // Site pages first, then books in the shelf's "most read" order, so a crawler that
 // stops partway has the best-known books (Gutenberg and modern alike).
-const shelfRank = new Map(shelfOrder.map((book, i) => [`${SITE_URL}books/${book.slug}/`, i]));
+// Books off the shelf go last.
+const shelfRank = new Map([...shelfOrder, ...retired].map((book, i) => [`${SITE_URL}books/${book.slug}/`, i]));
 sitemapURLs.sort((a, b) => (shelfRank.get(a.url) ?? -1) - (shelfRank.get(b.url) ?? -1));
+
+// Every book address the site has ever published still answers: with its page,
+// a retired page or a redirect. site/published.txt only grows
+// (site/scripts/fetch-books.mjs and import-modern.mjs add to it).
+const published = (await readFile(join(SITE, 'published.txt'), 'utf8')).split('\n').filter(Boolean);
+const publishedSet = new Set(published);
+const lost = published.filter(slug => !existsSync(join(OUT, 'books', slug, 'index.html')));
+if (lost.length) throw new Error(`site/published.txt: ${lost.length} published book addresses have no page or redirect any more: ${lost.slice(0, 10).join(', ')}. Keep the book in site/retired.json or add it to site/redirects.json.`);
+const unlisted = (await readdir(join(OUT, 'books'))).filter(slug => existsSync(join(OUT, 'books', slug, 'index.html')) && !publishedSet.has(slug));
+if (unlisted.length) throw new Error(`site/published.txt is missing ${unlisted.length} book pages: ${unlisted.slice(0, 10).join(', ')}. Add them (fetch-books.mjs and import-modern.mjs do).`);
 
 // robots.txt and .well-known/security.txt come from site/static: the site has its own
 // domain, so GitHub Pages serves them at the root.

@@ -2,6 +2,10 @@
 
 Joe's verdicts on Punc's design and data, newest first. Read before changing what they cover.
 
+## 2026-12-14: a book page, once published, stays (option A)
+
+- **A book that drops out of Gutenberg's top downloads keeps its page.** It leaves the shelf, the numbers and the paper's data, but its page stays up with an "Off the shelf" tape label and one muted line under the fingerprint: when it dropped out, that it isn't in the numbers, that its marks stay. Joe chose A over B (a pink sticker on the cover, which hid the art). Why: every monthly refresh deleted the pages of books that dropped off, so links in Google and anyone's saved links 404'd (211 pages by December). Joe: "that's not a good experience". `site/published.txt` lists every book address ever published, and the build fails if one stops producing a page or a redirect. Mockups in `.mockups/retired-books/`.
+
 ## 2026-12-11: homepage gets the longer intro, mockup A, Joe
 
 - **The front page intro says why the punctuation is worth looking at**: a comma means take a breath, a period means stop, so without the words you see the book's rhythm. Chosen over A plus four book links in the intro (B), which pushed the first books off a phone's first screen. Why: Google crawled the front page but still hadn't indexed it two weeks after an indexing request; the longer intro gives the page more text of its own. On a phone the tops of the first two books still show on the first screen. Mockups in `.mockups/homepage-intro/`.

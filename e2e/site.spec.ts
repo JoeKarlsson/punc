@@ -276,6 +276,17 @@ test('the 404 page offers the closest real page', async ({ page }) => {
   await expect(page).toHaveURL(/books\/moby-dick\/$/);
 });
 
+test('a book that left the shelf keeps its page, marked off the shelf and left out of the shelf', async ({ page }) => {
+  await page.goto('books/irene-iddesleigh/');
+  await expect(page.locator('h1')).toHaveText('Irene Iddesleigh');
+  await expect(page.locator('.retired-note')).toContainText("dropped out of Gutenberg's most-read books in November 2026");
+  await expect(page.locator('.fp-twin')).toHaveCount(0);
+  await expect(page.locator('#stat-marks')).toHaveText('4,884');
+  await page.goto('./');
+  await expect(page.locator('a[href="books/frankenstein/"]').first()).toBeAttached();
+  await expect(page.locator('a[href="books/irene-iddesleigh/"]')).toHaveCount(0);
+});
+
 test('at 2560 pixels wide every page stays in one centered column', async ({ page }) => {
   await page.setViewportSize({ width: 2560, height: 1440 });
   for (const path of ['./', 'about.html', 'numbers.html', 'read.html', 'books/frankenstein/', '404.html']) {
@@ -769,10 +780,11 @@ test('every built page has complete metadata, and every internal link and asset 
   expect(repeats('description')).toEqual([]);
   const sitemap = [...readFileSync(join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).sort();
   expect(sitemap).toEqual(indexable.map(p => p.url).sort());
-  // Site pages, then the books in the shelf's "most read" order.
+  // Site pages, then the books in the shelf's "most read" order, then the books that left the shelf.
   const sitemapBooks = [...readFileSync(join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>[^<]+\/books\/([^<]+)\/<\/loc>/g)].map(m => m[1]);
   const { slug: shelfSlugs } = JSON.parse(readFileSync(join(OUT, 'shelf-index.json'), 'utf8')) as { slug: string[] };
-  expect(sitemapBooks).toEqual(shelfSlugs);
+  const retiredSlugs = (JSON.parse(readFileSync('site/retired.json', 'utf8')) as Array<{ slug: string }>).map(b => b.slug);
+  expect(sitemapBooks).toEqual([...shelfSlugs, ...retiredSlugs]);
 
   // A page's lastmod is never older than the last commit to its own fragment.
   const aboutLastmod = readFileSync(join(OUT, 'sitemap.xml'), 'utf8').match(/about\.html<\/loc><lastmod>([^<]+)</)?.[1];

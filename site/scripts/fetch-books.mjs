@@ -4,8 +4,11 @@
 // CSV. Downloads each plain text (header and license footer stripped,
 // gzipped) to texts/<slug>.txt.gz, which stays on this machine (gitignored;
 // site/scripts/analyze-books.mjs turns it into the marks the site ships), and its cover to
-// site/covers/<slug>.jpg, skipping files already on disk, deletes the files of
-// books that left the shelf, then writes site/catalog.json. Usually run by
+// site/covers/<slug>.jpg, skipping files already on disk, then writes
+// site/catalog.json. A book that leaves the shelf moves to site/retired.json and
+// keeps its page, cover, share card and marks; one whose slug changes gets a
+// redirect in site/redirects.json. New book addresses go in site/published.txt,
+// which only grows (site/build.mjs fails when one stops answering). Usually run by
 // site/scripts/update-shelf.mjs; on its own:
 //   node site/scripts/fetch-books.mjs [--top 2500]
 import { spawn } from 'node:child_process';
@@ -377,6 +380,37 @@ async function pruneOrphans(dir, extension, slugs) {
   }
 }
 
+// Books on the last shelf or in site/retired.json that aren't on the new shelf
+// stay retired (dated the day they left); a retired book back on the shelf
+// leaves the list. A book whose slug changed forwards its old address.
+async function retireLeavers(catalog) {
+  const previous = existsSync('site/catalog.json') ? JSON.parse(await readFile('site/catalog.json', 'utf8')) : [];
+  const retired = JSON.parse(await readFile('site/retired.json', 'utf8'));
+  const redirects = JSON.parse(await readFile('site/redirects.json', 'utf8'));
+  return mergeLeavers({ catalog, previous, retired, redirects, today: new Date().toISOString().slice(0, 10) });
+}
+
+export function mergeLeavers({ catalog, previous, retired, redirects, today }) {
+  const shelfById = new Map(catalog.map(b => [b.id, b]));
+  const shelfSlugs = new Set(catalog.map(b => b.slug));
+  const stillRetired = new Map();
+  for (const book of retired) if (!shelfById.has(book.id)) stillRetired.set(book.slug, book);
+  for (const book of [...previous, ...retired]) {
+    const now = shelfById.get(book.id);
+    if (now) {
+      if (now.slug !== book.slug && !shelfSlugs.has(book.slug)) redirects[book.slug] = now.slug;
+      continue;
+    }
+    if (stillRetired.has(book.slug)) continue;
+    if (shelfSlugs.has(book.slug)) throw new Error(`${book.title} (${book.id}) left the shelf, but another book now has its address books/${book.slug}/`);
+    const { rank, ...kept } = book;
+    stillRetired.set(book.slug, { ...kept, left: today });
+  }
+  for (const slug of Object.keys(redirects)) if (shelfSlugs.has(slug)) delete redirects[slug];
+  const sortedRedirects = Object.fromEntries(Object.entries(redirects).sort(([a], [b]) => a.localeCompare(b)));
+  return { retired: [...stillRetired.values()].sort((a, b) => a.slug.localeCompare(b.slug)), redirects: sortedRedirects };
+}
+
 const slugify = s => s.toLowerCase().replace(/æ/g, 'ae').replace(/œ/g, 'oe').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 async function main() {
@@ -471,10 +505,18 @@ async function main() {
   const undated = catalog.filter(b => b.published === null && !(String(b.id) in PUBLISHED));
   if (undated.length) console.warn(`${undated.length} books have no year (add them to PUBLISHED): ${undated.map(b => `${b.id} ${b.title}`).join('; ')}`);
 
+  const { retired, redirects } = await retireLeavers(catalog);
+  await writeFile('site/retired.json', JSON.stringify(retired, null, 2) + '\n');
+  await writeFile('site/redirects.json', JSON.stringify(redirects, null, 2) + '\n');
+  const published = new Set((await readFile('site/published.txt', 'utf8')).split('\n').filter(Boolean));
+  for (const { slug } of catalog) published.add(slug);
+  await writeFile('site/published.txt', [...published].sort().join('\n') + '\n');
+
   const slugs = new Set(catalog.map(b => b.slug));
+  const withPages = new Set([...slugs, ...retired.map(b => b.slug)]);
   await pruneOrphans('texts', '.txt.gz', slugs);
-  await pruneOrphans('site/covers', '.jpg', slugs);
-  await pruneOrphans('site/share', '.png', slugs);
+  await pruneOrphans('site/covers', '.jpg', withPages);
+  await pruneOrphans('site/share', '.png', withPages);
   const json = JSON.stringify(catalog, null, 2) + '\n';
   // The build dates the numbers page, the sitemap and llms.txt from this; only a changed shelf moves it.
   if (!existsSync('site/catalog.json') || (await readFile('site/catalog.json', 'utf8')) !== json) {

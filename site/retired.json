@@ -1,0 +1,2830 @@
+[
+  {
+    "id": 27902,
+    "slug": "a-bird-lover-in-the-west",
+    "title": "A Bird-Lover in the West",
+    "author": "Olive Thorne Miller",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28072,
+    "slug": "a-history-of-art-in-chaldaea-assyria-vol-1-of-2",
+    "title": "A History of Art in Chaldæa & Assyria, Vol. 1 (of 2)",
+    "author": "Georges Perrot",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 35249,
+    "slug": "a-japanese-boy",
+    "title": "A Japanese Boy",
+    "author": "Shigemi Shiukichi",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22372,
+    "slug": "a-labrador-doctor",
+    "title": "A Labrador Doctor",
+    "author": "Wilfred Thomason Grenfell",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22049,
+    "slug": "a-literary-history-of-the-english-people-from-the-origins-to-the-renaissance",
+    "title": "A Literary History of the English People, from the Origins to the Renaissance",
+    "author": "J. J. Jusserand",
+    "genres": [
+      "History and lives"
+    ],
+    "published": "1894",
+    "publishedSort": 1894,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27394,
+    "slug": "a-new-guide-for-emigrants-to-the-west",
+    "title": "A New Guide for Emigrants to the West",
+    "author": "John Mason Peck",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 19584,
+    "slug": "a-new-system",
+    "title": "A New System",
+    "author": "Jacob Bryant",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22591,
+    "slug": "a-political-history-of-the-state-of-new-york-volumes-1-3",
+    "title": "A Political History of the State of New York, Volumes 1-3",
+    "author": "De Alva Stanwood Alexander",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28236,
+    "slug": "a-romantic-young-lady",
+    "title": "A Romantic Young Lady",
+    "author": "Robert Grant",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26495,
+    "slug": "a-system-of-logic-ratiocinative-and-inductive-vol-1-of-2",
+    "title": "A System of Logic, Ratiocinative and Inductive (Vol. 1 of 2)",
+    "author": "John Stuart Mill",
+    "genres": [
+      "Philosophy and ideas"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27481,
+    "slug": "a-wayfarer-in-china",
+    "title": "A Wayfarer in China",
+    "author": "Elizabeth Kimball Kendall",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27021,
+    "slug": "an-explorers-adventures-in-tibet",
+    "title": "An Explorer's Adventures in Tibet",
+    "author": "Arnold Henry Savage Landor",
+    "genres": [
+      "Adventure",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 36690,
+    "slug": "anarchism",
+    "title": "Anarchism",
+    "author": "Paul Eltzbacher",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 32562,
+    "slug": "and-thats-how-it-was-officer",
+    "title": "\"And That's How It Was, Officer\"",
+    "author": "Ralph Sholto",
+    "genres": [
+      "Novels",
+      "Science fiction and fantasy",
+      "Mystery and crime"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 21973,
+    "slug": "anecdotes-of-the-habits-and-instinct-of-animals",
+    "title": "Anecdotes of the Habits and Instinct of Animals",
+    "author": "R. Lee",
+    "genres": [
+      "Children's",
+      "Philosophy and ideas"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28384,
+    "slug": "as-i-remember",
+    "title": "As I Remember",
+    "author": "Marian Gouverneur",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 33016,
+    "slug": "astounding-stories-august-1931",
+    "title": "Astounding Stories,  August, 1931",
+    "author": "Various",
+    "genres": [
+      "Short stories",
+      "Science fiction and fantasy",
+      "Adventure"
+    ],
+    "published": "1931",
+    "publishedSort": 1931,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 31893,
+    "slug": "astounding-stories-june-1931",
+    "title": "Astounding Stories, June, 1931",
+    "author": "Various",
+    "genres": [
+      "Short stories",
+      "Science fiction and fantasy",
+      "Adventure"
+    ],
+    "published": "1931",
+    "publishedSort": 1931,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 30532,
+    "slug": "astounding-stories-may-1931",
+    "title": "Astounding Stories, May, 1931",
+    "author": "Various",
+    "genres": [
+      "Short stories",
+      "Science fiction and fantasy",
+      "Adventure"
+    ],
+    "published": "1931",
+    "publishedSort": 1931,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 30691,
+    "slug": "astounding-stories-of-super-science-december-1930",
+    "title": "Astounding Stories of Super-Science, December 1930",
+    "author": "Various",
+    "genres": [
+      "Short stories",
+      "Science fiction and fantasy",
+      "Adventure"
+    ],
+    "published": "1930",
+    "publishedSort": 1930,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25622,
+    "slug": "beatrice-deste-duchess-of-milan-1475-1497",
+    "title": "Beatrice D'Este, Duchess of Milan, 1475-1497",
+    "author": "Julia Cartwright",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27442,
+    "slug": "belgium",
+    "title": "Belgium",
+    "author": "Emile Cammaerts",
+    "genres": [
+      "History and lives"
+    ],
+    "published": "1921",
+    "publishedSort": 1921,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20821,
+    "slug": "betty-wales-senior",
+    "title": "Betty Wales, Senior",
+    "author": "Edith K. Dunton",
+    "genres": [
+      "Novels",
+      "Children's"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 31885,
+    "slug": "bible-myths-and-their-parallels-in-other-religions",
+    "title": "Bible Myths and Their Parallels in Other Religions",
+    "author": "T. W. Doane",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 24793,
+    "slug": "blow-the-man-down",
+    "title": "Blow The Man Down",
+    "author": "Holman Day",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1916",
+    "publishedSort": 1916,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 29391,
+    "slug": "blue-grass-and-broadway",
+    "title": "Blue-grass and Broadway",
+    "author": "Maria Thompson Daviess",
+    "genres": [
+      "Novels",
+      "Adventure",
+      "Romance"
+    ],
+    "published": "1919",
+    "publishedSort": 1919,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 32398,
+    "slug": "brood-of-the-dark-moon",
+    "title": "Brood of the Dark Moon",
+    "author": "Charles Willard Diffin",
+    "genres": [
+      "Science fiction and fantasy",
+      "Adventure"
+    ],
+    "published": "1931",
+    "publishedSort": 1931,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28357,
+    "slug": "by-conduct-and-courage",
+    "title": "By Conduct and Courage",
+    "author": "G. A. Henty",
+    "genres": [
+      "Adventure",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 23034,
+    "slug": "captain-canot",
+    "title": "Captain Canot",
+    "author": "Theodore Canot",
+    "genres": [
+      "Adventure",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22187,
+    "slug": "chamberss-edinburgh-journal-no-452",
+    "title": "Chambers's Edinburgh Journal, No. 452",
+    "author": "Various",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1852",
+    "publishedSort": 1852,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27793,
+    "slug": "child-and-country",
+    "title": "Child and Country",
+    "author": "Will Levington Comfort",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22042,
+    "slug": "christmas",
+    "title": "Christmas",
+    "author": "W. F. Dawson",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27453,
+    "slug": "colorado-jim",
+    "title": "Colorado Jim",
+    "author": "George Goodchild",
+    "genres": [
+      "Novels"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 23789,
+    "slug": "cruel-as-the-grave",
+    "title": "Cruel as the Grave",
+    "author": "Emma Dorothy Eliza Nevitte Southworth",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1871",
+    "publishedSort": 1871,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 31472,
+    "slug": "cynthias-chauffeur",
+    "title": "Cynthia's Chauffeur",
+    "author": "Louis Tracy",
+    "genres": [
+      "Novels",
+      "Adventure",
+      "Romance"
+    ],
+    "published": "1910",
+    "publishedSort": 1910,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 31257,
+    "slug": "daintys-cruel-rivals",
+    "title": "Dainty's Cruel Rivals",
+    "author": "Alex. McVeigh Miller",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1898",
+    "publishedSort": 1898,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22757,
+    "slug": "debts-of-honor",
+    "title": "Debts of Honor",
+    "author": "Mór Jókai",
+    "genres": [
+      "Novels"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22485,
+    "slug": "devon-its-moorlands-streams-and-coasts",
+    "title": "Devon, Its Moorlands, Streams and Coasts",
+    "author": "Rosalind Northcote",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 35548,
+    "slug": "doctor-cupid",
+    "title": "Doctor Cupid",
+    "author": "Rhoda Broughton",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1886",
+    "publishedSort": 1886,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 36360,
+    "slug": "faithful-margaret",
+    "title": "Faithful Margaret",
+    "author": "J. M. Simpson",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 24935,
+    "slug": "famous-tales-of-fact-and-fancy",
+    "title": "Famous Tales of Fact and Fancy",
+    "author": "Logan Marshall",
+    "genres": [
+      "Children's"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 36164,
+    "slug": "flower-fruit-and-thorn-pieces",
+    "title": "Flower, Fruit, and Thorn Pieces",
+    "author": "Jean Paul",
+    "genres": [
+      "Novels"
+    ],
+    "published": "1796",
+    "publishedSort": 1796,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 24253,
+    "slug": "folkways",
+    "title": "Folkways",
+    "author": "William Graham Sumner",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20426,
+    "slug": "form-and-function",
+    "title": "Form and Function",
+    "author": "E. S. Russell",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 34232,
+    "slug": "from-kingdom-to-colony",
+    "title": "From Kingdom to Colony",
+    "author": "Mary Devereux",
+    "genres": [
+      "Adventure",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27711,
+    "slug": "germinie-lacerteux",
+    "title": "Germinie Lacerteux",
+    "author": "Edmond de Goncourt",
+    "genres": [
+      "Novels"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 17199,
+    "slug": "golden-days-for-boys-and-girls-vol-xii-jan-3-1891",
+    "title": "Golden Days for Boys and Girls, Vol. XII, Jan. 3, 1891",
+    "author": "Various",
+    "genres": [
+      "Children's",
+      "Adventure"
+    ],
+    "published": "1891",
+    "publishedSort": 1891,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 29540,
+    "slug": "grace-actual-and-habitual",
+    "title": "Grace, Actual and Habitual",
+    "author": "Joseph Pohle",
+    "genres": [
+      "Philosophy and ideas"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20846,
+    "slug": "handwork-in-wood",
+    "title": "Handwork in Wood",
+    "author": "William Noyes",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 36965,
+    "slug": "harriet-martineau",
+    "title": "Harriet Martineau",
+    "author": "Florence Fenwick Miller",
+    "genres": [
+      "History and lives"
+    ],
+    "published": "1884",
+    "publishedSort": 1884,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25918,
+    "slug": "heads-and-tales",
+    "title": "Heads and Tales",
+    "author": "Adam White",
+    "genres": [
+      "Short stories"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 32600,
+    "slug": "history-of-the-reign-of-philip-the-second-king-of-spain-vols-1-and-2",
+    "title": "History of the Reign of Philip the Second, King of Spain, Vols. 1 and 2",
+    "author": "William Hickling Prescott",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22675,
+    "slug": "home-life-in-colonial-days",
+    "title": "Home Life in Colonial Days",
+    "author": "Alice Morse Earle",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 33944,
+    "slug": "how-to-observe",
+    "title": "How to Observe",
+    "author": "Harriet Martineau",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27454,
+    "slug": "in-her-own-right",
+    "title": "In Her Own Right",
+    "author": "John Reed Scott",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20847,
+    "slug": "india",
+    "title": "India",
+    "author": "F. Max Müller",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20587,
+    "slug": "integration-of-the-armed-forces-1940-1965",
+    "title": "Integration of the Armed Forces, 1940-1965",
+    "author": "Morris J. MacGregor",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28496,
+    "slug": "introduction-to-the-science-of-sociology",
+    "title": "Introduction to the Science of Sociology",
+    "author": "Robert Ezra Park",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 34181,
+    "slug": "irene-iddesleigh",
+    "title": "Irene Iddesleigh",
+    "author": "Amanda McKittrick Ros",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1897",
+    "publishedSort": 1897,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27901,
+    "slug": "jewish-literature-and-other-essays",
+    "title": "Jewish Literature and Other Essays",
+    "author": "Gustav Karpeles",
+    "genres": [
+      "Philosophy and ideas"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22737,
+    "slug": "john-gaythers-garden-and-the-stories-told-therein",
+    "title": "John Gayther's Garden and the Stories Told Therein",
+    "author": "Frank R. Stockton",
+    "genres": [
+      "Short stories",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26527,
+    "slug": "judith-of-the-cumberlands",
+    "title": "Judith of the Cumberlands",
+    "author": "Alice MacGowan",
+    "genres": [
+      "Novels"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 33118,
+    "slug": "just-around-the-corner",
+    "title": "Just Around the Corner",
+    "author": "Fannie Hurst",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1914",
+    "publishedSort": 1914,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22396,
+    "slug": "king-arthurs-knights",
+    "title": "King Arthur's Knights",
+    "author": "Henry Gilbert",
+    "genres": [
+      "Children's",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 31420,
+    "slug": "la-sorciere",
+    "title": "La Sorcière",
+    "author": "Jules Michelet",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26386,
+    "slug": "laboulayes-fairy-book",
+    "title": "Laboulaye's Fairy Book",
+    "author": "Édouard Laboulaye",
+    "genres": [
+      "Short stories",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26165,
+    "slug": "lady-luck",
+    "title": "Lady Luck",
+    "author": "Hugh Wiley",
+    "genres": [
+      "Novels"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27488,
+    "slug": "lectures-on-the-french-revolution",
+    "title": "Lectures on the French Revolution",
+    "author": "John Emerich Edward Dalberg Acton Acton",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26149,
+    "slug": "left-guard-gilbert",
+    "title": "Left Guard Gilbert",
+    "author": "Ralph Henry Barbour",
+    "genres": [
+      "Novels",
+      "Children's"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 34318,
+    "slug": "life-blood",
+    "title": "Life Blood",
+    "author": "Thomas Hoover",
+    "genres": [
+      "Novels",
+      "Mystery and crime"
+    ],
+    "published": "2000",
+    "publishedSort": 2000,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 18787,
+    "slug": "life-of-st-francis-of-assisi",
+    "title": "Life of St. Francis of Assisi",
+    "author": "Paul Sabatier",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": "1894",
+    "publishedSort": 1894,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 34106,
+    "slug": "little-women-letters-from-the-house-of-alcott",
+    "title": "Little Women Letters from the House of Alcott",
+    "author": "Jessie Bonstelle",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25759,
+    "slug": "lives-of-the-most-eminent-painters-sculptors-and-architects-vol-02-of-10",
+    "title": "Lives of the Most Eminent Painters Sculptors and Architects, Vol. 02 (of 10)",
+    "author": "Giorgio Vasari",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 19800,
+    "slug": "london-and-the-kingdom-volume-1",
+    "title": "London and the Kingdom - Volume 1",
+    "author": "Reginald R. Sharpe",
+    "genres": [
+      "History and lives"
+    ],
+    "published": "1894",
+    "publishedSort": 1894,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20121,
+    "slug": "lone-star-planet",
+    "title": "Lone Star Planet",
+    "author": "H. Beam Piper",
+    "genres": [
+      "Science fiction and fantasy",
+      "Mystery and crime"
+    ],
+    "published": "1957",
+    "publishedSort": 1957,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28199,
+    "slug": "louis-philippe",
+    "title": "Louis Philippe",
+    "author": "John S. C. Abbott",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 29868,
+    "slug": "love-and-lucy",
+    "title": "Love and Lucy",
+    "author": "Maurice Hewlett",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26031,
+    "slug": "memoirs-and-correspondence-of-admiral-lord-de-saumarez-vol-i",
+    "title": "Memoirs and Correspondence of Admiral Lord De Saumarez, Vol. I",
+    "author": "John Ross",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 16199,
+    "slug": "memoirs-of-the-author-of-a-vindication-of-the-rights-of-woman",
+    "title": "Memoirs of the Author of a Vindication of the Rights of Woman",
+    "author": "William Godwin",
+    "genres": [
+      "History and lives"
+    ],
+    "published": "1798",
+    "publishedSort": 1798,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 33979,
+    "slug": "miscellaneous-aphorisms",
+    "title": "Miscellaneous Aphorisms",
+    "author": "Oscar Wilde",
+    "genres": [
+      "Philosophy and ideas"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 29907,
+    "slug": "modern-painters-volume-1-of-5",
+    "title": "Modern Painters, Volume 1 (of 5)",
+    "author": "John Ruskin",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28203,
+    "slug": "moods",
+    "title": "Moods",
+    "author": "Louisa May Alcott",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1864",
+    "publishedSort": 1864,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 19441,
+    "slug": "my-friend-the-chauffeur",
+    "title": "My Friend the Chauffeur",
+    "author": "C. N. Williamson",
+    "genres": [
+      "Novels",
+      "Adventure",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25496,
+    "slug": "new-treasure-seekers",
+    "title": "New Treasure Seekers",
+    "author": "E. Nesbit",
+    "genres": [
+      "Novels",
+      "Children's",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 30434,
+    "slug": "occasion-for-disaster",
+    "title": "Occasion ... for Disaster",
+    "author": "Randall Garrett",
+    "genres": [
+      "Science fiction and fantasy",
+      "Mystery and crime"
+    ],
+    "published": "1960",
+    "publishedSort": 1960,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 30228,
+    "slug": "officer-666",
+    "title": "Officer 666",
+    "author": "Barton Wood Currie",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 36725,
+    "slug": "on-the-cross",
+    "title": "On the Cross",
+    "author": "Wilhelmine von Hillern",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1890",
+    "publishedSort": 1890,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 19707,
+    "slug": "one-wonderful-night",
+    "title": "One Wonderful Night",
+    "author": "Louis Tracy",
+    "genres": [
+      "Novels",
+      "Adventure",
+      "Romance"
+    ],
+    "published": "1912",
+    "publishedSort": 1912,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28711,
+    "slug": "operas-every-child-should-know",
+    "title": "Operas Every Child Should Know",
+    "author": "Mary Schell Hoke Bacon",
+    "genres": [
+      "Children's"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27340,
+    "slug": "outdoor-sketching",
+    "title": "Outdoor Sketching",
+    "author": "Francis Hopkinson Smith",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27778,
+    "slug": "outlines-of-dairy-bacteriology-8th-edition",
+    "title": "Outlines of Dairy Bacteriology, 8th Edition",
+    "author": "H. L. Russell",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26159,
+    "slug": "past-and-present",
+    "title": "Past and Present",
+    "author": "Thomas Carlyle",
+    "genres": [
+      "Philosophy and ideas"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28780,
+    "slug": "peter-the-brazen",
+    "title": "Peter the Brazen",
+    "author": "George F. Worts",
+    "genres": [
+      "Novels",
+      "Mystery and crime",
+      "Adventure"
+    ],
+    "published": "1919",
+    "publishedSort": 1919,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28294,
+    "slug": "pilgrimage-from-the-alps-to-the-tiber",
+    "title": "Pilgrimage from the Alps to the Tiber",
+    "author": "J. A. Wylie",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28613,
+    "slug": "pioneers-of-science",
+    "title": "Pioneers of Science",
+    "author": "Oliver Lodge",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 16341,
+    "slug": "poems-by-william-cullen-bryant",
+    "title": "Poems by William Cullen Bryant",
+    "author": "William Cullen Bryant",
+    "genres": [
+      "Poetry"
+    ],
+    "published": "1854",
+    "publishedSort": 1854,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 27739,
+    "slug": "poetical-works-of-matthew-arnold",
+    "title": "Poetical Works of Matthew Arnold",
+    "author": "Matthew Arnold",
+    "genres": [
+      "Poetry"
+    ],
+    "published": "1890",
+    "publishedSort": 1890,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25778,
+    "slug": "pollys-business-venture",
+    "title": "Polly's Business Venture",
+    "author": "Lillian Elizabeth Roy",
+    "genres": [
+      "Novels",
+      "Children's",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27742,
+    "slug": "popular-education",
+    "title": "Popular Education",
+    "author": "Ira Mayhew",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 21394,
+    "slug": "priscillas-spies",
+    "title": "Priscilla's Spies",
+    "author": "George A. Birmingham",
+    "genres": [
+      "Novels",
+      "Mystery and crime",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 34319,
+    "slug": "project-cyclops",
+    "title": "Project Cyclops",
+    "author": "Thomas Hoover",
+    "genres": [
+      "Novels",
+      "Mystery and crime",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 34320,
+    "slug": "project-daedalus",
+    "title": "Project Daedalus",
+    "author": "Thomas Hoover",
+    "genres": [
+      "Novels",
+      "Mystery and crime"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26027,
+    "slug": "puck-of-pooks-hill",
+    "title": "Puck of Pook's Hill",
+    "author": "Rudyard Kipling",
+    "genres": [
+      "Children's",
+      "Science fiction and fantasy"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26324,
+    "slug": "ravensdene-court",
+    "title": "Ravensdene Court",
+    "author": "J. S. Fletcher",
+    "genres": [
+      "Novels",
+      "Mystery and crime"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26939,
+    "slug": "richard-i",
+    "title": "Richard I",
+    "author": "Jacob Abbott",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 24898,
+    "slug": "robert-elsmere",
+    "title": "Robert Elsmere",
+    "author": "Humphry Ward",
+    "genres": [
+      "Novels"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25548,
+    "slug": "rollos-museum",
+    "title": "Rollo's Museum",
+    "author": "Jacob Abbott",
+    "genres": [
+      "Novels",
+      "Children's",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 36028,
+    "slug": "royal-highness",
+    "title": "Royal Highness",
+    "author": "Thomas Mann",
+    "genres": [
+      "Novels",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 23391,
+    "slug": "sally-of-missouri",
+    "title": "Sally of Missouri",
+    "author": "Rose E. Young",
+    "genres": [
+      "Novels",
+      "Adventure",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25931,
+    "slug": "science-and-the-infinite",
+    "title": "Science and the Infinite",
+    "author": "Sydney T. Klein",
+    "genres": [
+      "Philosophy and ideas"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25912,
+    "slug": "sea-power-in-its-relations-to-the-war-of-1812-volume-2",
+    "title": "Sea Power in Its Relations to the War of 1812. Volume 2",
+    "author": "A. T. Mahan",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 19412,
+    "slug": "set-in-silver",
+    "title": "Set in Silver",
+    "author": "C. N. Williamson",
+    "genres": [
+      "Novels",
+      "Adventure",
+      "Romance"
+    ],
+    "published": "1909",
+    "publishedSort": 1909,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28271,
+    "slug": "seven-miles-to-arden",
+    "title": "Seven Miles to Arden",
+    "author": "Ruth Sawyer",
+    "genres": [
+      "Novels",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22397,
+    "slug": "shakespearean-playhouses",
+    "title": "Shakespearean Playhouses",
+    "author": "Joseph Quincy Adams",
+    "genres": [
+      "Plays",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 24727,
+    "slug": "spontaneous-activity-in-education",
+    "title": "Spontaneous Activity in Education",
+    "author": "Maria Montessori",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22657,
+    "slug": "steam-its-generation-and-use",
+    "title": "Steam, Its Generation and Use",
+    "author": "Babcock & Wilcox Company",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26492,
+    "slug": "studies-of-american-fungi-mushrooms-edible-poisonous-etc",
+    "title": "Studies of American Fungi. Mushrooms, Edible, Poisonous, Etc.",
+    "author": "George Francis Atkinson",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28152,
+    "slug": "sword-and-pen",
+    "title": "Sword and Pen",
+    "author": "John Algernon Owens",
+    "genres": [
+      "History and lives"
+    ],
+    "published": "1880",
+    "publishedSort": 1880,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27784,
+    "slug": "tales-of-the-malayan-coast",
+    "title": "Tales of the Malayan Coast",
+    "author": "Rounsevelle Wildman",
+    "genres": [
+      "Short stories",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25038,
+    "slug": "tam-o-the-scoots",
+    "title": "Tam O' the Scoots",
+    "author": "Edgar Wallace",
+    "genres": [
+      "Novels",
+      "Adventure",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 24149,
+    "slug": "the-ambulance-made-two-trips",
+    "title": "The Ambulance Made Two Trips",
+    "author": "Murray Leinster",
+    "genres": [
+      "Short stories",
+      "Science fiction and fantasy",
+      "Mystery and crime"
+    ],
+    "published": "1960",
+    "publishedSort": 1960,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 36542,
+    "slug": "the-american-occupation-of-the-philippines-1898-1912",
+    "title": "The American Occupation of the Philippines 1898-1912",
+    "author": "James H. Blount",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22269,
+    "slug": "the-autobiography-of-madame-guyon",
+    "title": "The Autobiography of Madame Guyon",
+    "author": "Jeanne Marie Bouvier de la Motte Guyon",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 21618,
+    "slug": "the-aztec-treasure-house",
+    "title": "The Aztec Treasure-House",
+    "author": "Thomas A. Janvier",
+    "genres": [
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 23599,
+    "slug": "the-big-fix",
+    "title": "The Big Fix",
+    "author": "George O. Smith",
+    "genres": [
+      "Novels",
+      "Science fiction and fantasy",
+      "Mystery and crime"
+    ],
+    "published": "1959",
+    "publishedSort": 1959,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 24839,
+    "slug": "the-blonde-lady",
+    "title": "The Blonde Lady",
+    "author": "Maurice Leblanc",
+    "genres": [
+      "Novels",
+      "Mystery and crime"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20888,
+    "slug": "the-blood-of-the-conquerors",
+    "title": "The Blood of the Conquerors",
+    "author": "Harvey Fergusson",
+    "genres": [
+      "Novels"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22136,
+    "slug": "the-book-hunter",
+    "title": "The Book-Hunter",
+    "author": "John Hill Burton",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26475,
+    "slug": "the-boy-scouts-book-of-campfire-stories",
+    "title": "The Boy Scouts Book of Campfire Stories",
+    "author": "Franklin K. Mathiews",
+    "genres": [
+      "Short stories",
+      "Children's",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 36223,
+    "slug": "the-boy-with-wings",
+    "title": "The Boy with Wings",
+    "author": "Berta Ruck",
+    "genres": [
+      "Novels",
+      "Adventure",
+      "Romance"
+    ],
+    "published": "1915",
+    "publishedSort": 1915,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 21763,
+    "slug": "the-brentons",
+    "title": "The Brentons",
+    "author": "Anna Chapin Ray",
+    "genres": [
+      "Novels"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 35647,
+    "slug": "the-canadian-portrait-gallery-volume-3-of-4",
+    "title": "The Canadian Portrait Gallery - Volume 3 (of 4)",
+    "author": "John Charles Dent",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25132,
+    "slug": "the-candidate",
+    "title": "The Candidate",
+    "author": "Joseph A. Altsheler",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20796,
+    "slug": "the-colors-of-space",
+    "title": "The Colors of Space",
+    "author": "Marion Zimmer Bradley",
+    "genres": [
+      "Children's",
+      "Science fiction and fantasy",
+      "Adventure"
+    ],
+    "published": "1963",
+    "publishedSort": 1963,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 29091,
+    "slug": "the-complete-poetical-works-of-samuel-taylor-coleridge-vol-1-of-2",
+    "title": "The Complete Poetical Works of Samuel Taylor Coleridge. Vol 1 (of 2)",
+    "author": "Samuel Taylor Coleridge",
+    "genres": [
+      "Poetry"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 29092,
+    "slug": "the-complete-poetical-works-of-samuel-taylor-coleridge-vol-2-of-2",
+    "title": "The Complete Poetical Works of Samuel Taylor Coleridge. Vol 2 (of 2)",
+    "author": "Samuel Taylor Coleridge",
+    "genres": [
+      "Poetry",
+      "Plays"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26563,
+    "slug": "the-crack-of-doom",
+    "title": "The Crack of Doom",
+    "author": "Robert Cromie",
+    "genres": [
+      "Novels",
+      "Science fiction and fantasy",
+      "Romance"
+    ],
+    "published": "1895",
+    "publishedSort": 1895,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25971,
+    "slug": "the-creators",
+    "title": "The Creators",
+    "author": "May Sinclair",
+    "genres": [
+      "Novels"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 32101,
+    "slug": "the-crimson-gardenia-and-other-tales-of-adventure",
+    "title": "The Crimson Gardenia and Other Tales of Adventure",
+    "author": "Rex Beach",
+    "genres": [
+      "Short stories",
+      "Adventure",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25829,
+    "slug": "the-dark-tower",
+    "title": "The Dark Tower",
+    "author": "Phyllis Bottome",
+    "genres": [
+      "Novels"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 14818,
+    "slug": "the-daughter-of-anderson-crow",
+    "title": "The Daughter of Anderson Crow",
+    "author": "George Barr McCutcheon",
+    "genres": [
+      "Novels",
+      "Mystery and crime"
+    ],
+    "published": "1907",
+    "publishedSort": 1907,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 19146,
+    "slug": "the-entailed-hat",
+    "title": "The Entailed Hat",
+    "author": "George Alfred Townsend",
+    "genres": [
+      "Romance"
+    ],
+    "published": "1884",
+    "publishedSort": 1884,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 22903,
+    "slug": "the-expedition-to-borneo-of-h-m-s-dido",
+    "title": "The Expedition to Borneo of H.M.S. Dido",
+    "author": "Henry Keppel",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 302,
+    "slug": "the-fibonacci-number-series",
+    "title": "The Fibonacci Number Series",
+    "author": "Michael Husted",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22",
+    "why": "It left the shelf in November 2026 because it's a list of numbers, not prose, so it isn't in the numbers."
+  },
+  {
+    "id": 27432,
+    "slug": "the-fifth-queen-crowned",
+    "title": "The Fifth Queen Crowned",
+    "author": "Ford Madox Ford",
+    "genres": [
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 33823,
+    "slug": "the-gay-adventure",
+    "title": "The Gay Adventure",
+    "author": "Richard Bird",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1914",
+    "publishedSort": 1914,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 16433,
+    "slug": "the-gay-cockade",
+    "title": "The Gay Cockade",
+    "author": "Temple Bailey",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1921",
+    "publishedSort": 1921,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 20717,
+    "slug": "the-girl-on-the-boat",
+    "title": "The Girl on the Boat",
+    "author": "P. G. Wodehouse",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1922",
+    "publishedSort": 1922,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22124,
+    "slug": "the-golden-shoemaker",
+    "title": "The Golden Shoemaker",
+    "author": "J. W. Keyworth",
+    "genres": [
+      "Novels"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25821,
+    "slug": "the-great-events-by-famous-historians-volume-11",
+    "title": "The Great Events by Famous Historians, Volume 11",
+    "author": "Rossiter Johnson",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 33733,
+    "slug": "the-guarded-heights",
+    "title": "The Guarded Heights",
+    "author": "Wadsworth Camp",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20546,
+    "slug": "the-hand-in-the-dark",
+    "title": "The Hand in the Dark",
+    "author": "Arthur J. Rees",
+    "genres": [
+      "Novels",
+      "Mystery and crime"
+    ],
+    "published": "1920",
+    "publishedSort": 1920,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 19742,
+    "slug": "the-heather-moon",
+    "title": "The Heather-Moon",
+    "author": "C. N. Williamson",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1912",
+    "publishedSort": 1912,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26640,
+    "slug": "the-humbugs-of-the-world",
+    "title": "The Humbugs of the World",
+    "author": "P. T. Barnum",
+    "genres": [
+      "Philosophy and ideas"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 45188,
+    "slug": "the-international-development-of-china",
+    "title": "The International Development of China",
+    "author": "Sun Yat-sen",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": "1922",
+    "publishedSort": 1922,
+    "cover": true,
+    "left": "2026-11-06"
+  },
+  {
+    "id": 14860,
+    "slug": "the-journal-of-sir-walter-scott",
+    "title": "The Journal of Sir Walter Scott",
+    "author": "Walter Scott",
+    "genres": [
+      "History and lives"
+    ],
+    "published": "written 1825–1832",
+    "publishedSort": 1825,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 26154,
+    "slug": "the-joyous-adventures-of-aristide-pujol",
+    "title": "The Joyous Adventures of Aristide Pujol",
+    "author": "William John Locke",
+    "genres": [
+      "Novels",
+      "Adventure"
+    ],
+    "published": "1912",
+    "publishedSort": 1912,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26499,
+    "slug": "the-jucklins",
+    "title": "The Jucklins",
+    "author": "Opie Percival Read",
+    "genres": [
+      "Novels"
+    ],
+    "published": "1896",
+    "publishedSort": 1896,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 19488,
+    "slug": "the-life-of-joan-of-arc-vol-1-and-2",
+    "title": "The Life of Joan of Arc, Vol. 1 and 2",
+    "author": "Anatole France",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27288,
+    "slug": "the-life-of-trust",
+    "title": "The Life of Trust",
+    "author": "George Müller",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 31036,
+    "slug": "the-lovers-assistant",
+    "title": "The Lovers Assistant",
+    "author": "Henry Fielding",
+    "genres": [
+      "Romance"
+    ],
+    "published": "1747",
+    "publishedSort": 1747,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 32528,
+    "slug": "the-lusiad",
+    "title": "The Lusiad",
+    "author": "Luís de Camões",
+    "genres": [
+      "Poetry",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 36346,
+    "slug": "the-mandarins-fan",
+    "title": "The Mandarin's Fan",
+    "author": "Fergus Hume",
+    "genres": [
+      "Novels",
+      "Mystery and crime",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20131,
+    "slug": "the-mask",
+    "title": "The Mask",
+    "author": "Arthur Hornblow",
+    "genres": [
+      "Novels",
+      "Adventure",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22515,
+    "slug": "the-modern-scottish-minstrel-volumes-1-6",
+    "title": "The Modern Scottish Minstrel, Volumes 1-6.",
+    "author": "Charles Rogers",
+    "genres": [
+      "Poetry",
+      "History and lives"
+    ],
+    "published": "1855",
+    "publishedSort": 1855,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 23645,
+    "slug": "the-motor-maids-at-sunrise-camp",
+    "title": "The Motor Maids at Sunrise Camp",
+    "author": "Katherine Stokes",
+    "genres": [
+      "Novels",
+      "Children's",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25656,
+    "slug": "the-mystery-of-a-turkish-bath",
+    "title": "The Mystery of a Turkish Bath",
+    "author": "Rita",
+    "genres": [
+      "Novels",
+      "Mystery and crime"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27128,
+    "slug": "the-no-breakfast-plan-and-the-fasting-cure",
+    "title": "The No Breakfast Plan and the Fasting-Cure",
+    "author": "Edward Hooker Dewey",
+    "genres": [],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 30340,
+    "slug": "the-passionate-friends",
+    "title": "The Passionate Friends",
+    "author": "H. G. Wells",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1913",
+    "publishedSort": 1913,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25648,
+    "slug": "the-peterkin-papers",
+    "title": "The Peterkin Papers",
+    "author": "Lucretia P. Hale",
+    "genres": [
+      "Short stories",
+      "Children's"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 30253,
+    "slug": "the-philippine-islands-1493-1898-volume-40-of-55-1690-1691",
+    "title": "The Philippine Islands, 1493-1898 - Volume 40 of 55, 1690-1691",
+    "author": "Emma Helen Blair",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26593,
+    "slug": "the-place-of-honeymoons",
+    "title": "The Place of Honeymoons",
+    "author": "Harold MacGrath",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1912",
+    "publishedSort": 1912,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 18875,
+    "slug": "the-prairie-wife",
+    "title": "The Prairie Wife",
+    "author": "Arthur Stringer",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1915",
+    "publishedSort": 1915,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 21957,
+    "slug": "the-psychology-of-singing",
+    "title": "The Psychology of Singing",
+    "author": "David C. Taylor",
+    "genres": [],
+    "published": "1908",
+    "publishedSort": 1908,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26439,
+    "slug": "the-quarterly-review-volume-162-no-324-april-1886",
+    "title": "The Quarterly Review, Volume 162, No. 324, April, 1886",
+    "author": "Various",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 15384,
+    "slug": "the-real-adventure",
+    "title": "The Real Adventure",
+    "author": "Henry Kitchell Webster",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1916",
+    "publishedSort": 1916,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 27603,
+    "slug": "the-red-true-story-book",
+    "title": "The Red True Story Book",
+    "author": "Andrew Lang",
+    "genres": [
+      "Children's",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20758,
+    "slug": "the-religion-of-babylonia-and-assyria",
+    "title": "The Religion of Babylonia and Assyria",
+    "author": "Morris Jastrow",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 36722,
+    "slug": "the-revision-revised",
+    "title": "The Revision Revised",
+    "author": "John William Burgon",
+    "genres": [
+      "Philosophy and ideas"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 19027,
+    "slug": "the-revolt-on-venus",
+    "title": "The Revolt on Venus",
+    "author": "Carey Rockwell",
+    "genres": [
+      "Science fiction and fantasy",
+      "Adventure"
+    ],
+    "published": "1954",
+    "publishedSort": 1954,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 35382,
+    "slug": "the-romance-of-biography-vol-1-of-2",
+    "title": "The Romance of Biography (Vol 1 of 2)",
+    "author": "Mrs. Jameson",
+    "genres": [
+      "Philosophy and ideas",
+      "History and lives"
+    ],
+    "published": "1829",
+    "publishedSort": 1829,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20911,
+    "slug": "the-rose-of-old-st-louis",
+    "title": "The Rose of Old St. Louis",
+    "author": "Mary Dillon",
+    "genres": [
+      "Novels",
+      "Adventure",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26539,
+    "slug": "the-rover-boys-at-big-horn-ranch",
+    "title": "The Rover Boys at Big Horn Ranch",
+    "author": "Edward Stratemeyer",
+    "genres": [
+      "Novels",
+      "Children's",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22163,
+    "slug": "the-rover-boys-on-the-farm",
+    "title": "The Rover Boys on the Farm",
+    "author": "Edward Stratemeyer",
+    "genres": [
+      "Children's",
+      "Mystery and crime",
+      "Adventure"
+    ],
+    "published": "1902",
+    "publishedSort": 1902,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 35079,
+    "slug": "the-rustle-of-silk",
+    "title": "The Rustle of Silk",
+    "author": "Cosmo Hamilton",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 34323,
+    "slug": "the-samurai-strategy",
+    "title": "The Samurai Strategy",
+    "author": "Thomas Hoover",
+    "genres": [
+      "Novels",
+      "Mystery and crime"
+    ],
+    "published": "1988",
+    "publishedSort": 1988,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 33644,
+    "slug": "the-secret-of-the-ninth-planet",
+    "title": "The Secret of the Ninth Planet",
+    "author": "Donald A. Wollheim",
+    "genres": [
+      "Novels",
+      "Science fiction and fantasy",
+      "Adventure"
+    ],
+    "published": "1959",
+    "publishedSort": 1959,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 22794,
+    "slug": "the-shellbacks-progress",
+    "title": "The Shellback's Progress",
+    "author": "Walter Runciman Runciman",
+    "genres": [
+      "Novels",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 31635,
+    "slug": "the-silent-barrier",
+    "title": "The Silent Barrier",
+    "author": "Louis Tracy",
+    "genres": [
+      "Novels",
+      "Adventure",
+      "Romance"
+    ],
+    "published": "1908",
+    "publishedSort": 1908,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25823,
+    "slug": "the-story-of-leather",
+    "title": "The Story of Leather",
+    "author": "Sara Ware Bassett",
+    "genres": [
+      "Novels"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 26450,
+    "slug": "the-story-of-paris",
+    "title": "The Story of Paris",
+    "author": "Thomas Okey",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25578,
+    "slug": "the-sunbridge-girls-at-six-star-ranch",
+    "title": "The Sunbridge Girls at Six Star Ranch",
+    "author": "Eleanor H. Porter",
+    "genres": [
+      "Novels",
+      "Children's",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 17700,
+    "slug": "the-suppression-of-the-african-slave-trade-to-the-united-states-of-america",
+    "title": "The Suppression of the African Slave Trade to the United States of America",
+    "author": "W. E. B. Du Bois",
+    "genres": [
+      "History and lives"
+    ],
+    "published": "1896",
+    "publishedSort": 1896,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 26861,
+    "slug": "the-temple-of-nature",
+    "title": "The Temple of Nature",
+    "author": "Erasmus Darwin",
+    "genres": [
+      "Poetry",
+      "Philosophy and ideas"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 20668,
+    "slug": "the-tribes-and-castes-of-the-central-provinces-of-india-volume-4",
+    "title": "The Tribes and Castes of the Central Provinces of India, Volume 4",
+    "author": "R. V. Russell",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 35171,
+    "slug": "the-trojan-women-of-euripides",
+    "title": "The Trojan Women of Euripides",
+    "author": "Euripides",
+    "genres": [
+      "Plays"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27602,
+    "slug": "the-true-story-book",
+    "title": "The True Story Book",
+    "author": "Andrew Lang",
+    "genres": [
+      "Children's",
+      "Adventure",
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27609,
+    "slug": "the-undersea-tube",
+    "title": "The Undersea Tube",
+    "author": "L. Taylor Hansen",
+    "genres": [
+      "Novels",
+      "Science fiction and fantasy",
+      "Adventure"
+    ],
+    "published": "1929",
+    "publishedSort": 1929,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 32190,
+    "slug": "the-works-of-alexander-pope-volume-1",
+    "title": "The Works of Alexander Pope, Volume 1",
+    "author": "Alexander Pope",
+    "genres": [
+      "Poetry",
+      "Philosophy and ideas"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 28821,
+    "slug": "the-works-of-charles-dudley-warner",
+    "title": "The Works of Charles Dudley Warner",
+    "author": "Charles Dudley Warner",
+    "genres": [
+      "Philosophy and ideas"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 30849,
+    "slug": "the-works-of-robert-louis-stevenson-swanston-edition-vol-20",
+    "title": "The Works of Robert Louis Stevenson - Swanston Edition, Vol. 20",
+    "author": "Robert Louis Stevenson",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1897",
+    "publishedSort": 1897,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 21415,
+    "slug": "the-young-visiters-or-mr-salteenas-plan",
+    "title": "The Young Visiters Or, Mr. Salteena's Plan",
+    "author": "Daisy Ashford",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1919",
+    "publishedSort": 1919,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 18151,
+    "slug": "time-crime",
+    "title": "Time Crime",
+    "author": "H. Beam Piper",
+    "genres": [
+      "Science fiction and fantasy",
+      "Mystery and crime"
+    ],
+    "published": "1955",
+    "publishedSort": 1955,
+    "cover": true,
+    "left": "2026-11-09"
+  },
+  {
+    "id": 20628,
+    "slug": "torchy-and-vee",
+    "title": "Torchy and Vee",
+    "author": "Sewell Ford",
+    "genres": [
+      "Novels",
+      "Romance"
+    ],
+    "published": "1919",
+    "publishedSort": 1919,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 25087,
+    "slug": "twenty-years-of-husling",
+    "title": "Twenty Years of Hus'ling",
+    "author": "J. P. Johnston",
+    "genres": [
+      "History and lives"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27680,
+    "slug": "uncle-sams-boys-in-the-ranks",
+    "title": "Uncle Sam's Boys in the Ranks",
+    "author": "H. Irving Hancock",
+    "genres": [
+      "Novels",
+      "Children's",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 27201,
+    "slug": "woman-on-her-own-false-gods-and-the-red-robe",
+    "title": "Woman on Her Own, False Gods and The Red Robe",
+    "author": "Eugène Brieux",
+    "genres": [
+      "Plays"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  },
+  {
+    "id": 23090,
+    "slug": "yr-ynys-unyg",
+    "title": "Yr Ynys Unyg",
+    "author": "Julia de Winton",
+    "genres": [
+      "Novels",
+      "Children's",
+      "Adventure"
+    ],
+    "published": null,
+    "publishedSort": null,
+    "cover": true,
+    "left": "2026-11-22"
+  }
+]

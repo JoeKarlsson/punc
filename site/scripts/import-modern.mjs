@@ -26,7 +26,8 @@ const readEF = async file => JSON.parse((await run('bzip2', ['-dc', join(HATHI, 
 // Same slugs as site/scripts/fetch-books.mjs
 const slugify = s => s.toLowerCase().replace(/æ/g, 'ae').replace(/œ/g, 'oe').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const catalog = JSON.parse(await readFile('site/catalog.json', 'utf8'));
-const taken = new Set(catalog.map(b => b.slug));
+const retired = JSON.parse(await readFile('site/retired.json', 'utf8'));
+const taken = new Set([...catalog, ...retired].map(b => b.slug));
 const surname = name => slugify(name.split(' ').at(-1));
 // Books from 1930 on that reached the public domain are on the Gutenberg shelf, with every mark.
 const onGutenberg = new Set(catalog.map(b => `${b.slug} ${surname(b.author)}`));
@@ -77,4 +78,8 @@ for (const [i, entry] of manifest.entries()) {
   });
 }
 await writeFile('site/modern.json', JSON.stringify(books) + '\n');
+// Every book address ever published stays (site/build.mjs checks).
+const published = new Set((await readFile('site/published.txt', 'utf8')).split('\n').filter(Boolean));
+for (const { slug } of books) published.add(slug);
+await writeFile('site/published.txt', [...published].sort().join('\n') + '\n');
 console.log(`Wrote ${books.length} modern books to site/modern.json`);

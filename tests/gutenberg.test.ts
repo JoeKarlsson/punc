@@ -1,5 +1,5 @@
 // @ts-expect-error: plain ESM maintenance script, no type declarations
-import { cleanTitle, parseAuthor, parseCSV, publicationOf, stripGutenberg } from '../site/scripts/fetch-books.mjs';
+import { cleanTitle, mergeLeavers, parseAuthor, parseCSV, publicationOf, stripGutenberg } from '../site/scripts/fetch-books.mjs';
 
 describe('Gutenberg catalog parsing', () => {
   test('parseCSV handles quoted commas, doubled quotes and newlines', () => {
@@ -48,5 +48,34 @@ describe('Gutenberg catalog parsing', () => {
 
   test('stripGutenberg refuses a file without markers', () => {
     expect(() => stripGutenberg('just text')).toThrow('No Gutenberg START/END markers');
+  });
+});
+
+// A book page, once published, stays: leaving the shelf retires it, a new slug forwards the old one.
+describe('mergeLeavers', () => {
+  const book = (id: number, slug: string, extra = {}) => ({ id, slug, title: slug, rank: id, ...extra });
+  const today = '2026-12-14';
+
+  test('a book that leaves the shelf is retired without its rank, dated today', () => {
+    const { retired, redirects } = mergeLeavers({ catalog: [book(1, 'a')], previous: [book(1, 'a'), book(2, 'b')], retired: [], redirects: {}, today });
+    expect(retired).toEqual([{ id: 2, slug: 'b', title: 'b', left: today }]);
+    expect(redirects).toEqual({});
+  });
+
+  test('a retired book keeps the date it left, and leaves the list when it comes back', () => {
+    const old = { id: 3, slug: 'c', title: 'c', left: '2026-11-22' };
+    const gone = { id: 4, slug: 'd', title: 'd', left: '2026-11-22' };
+    const { retired } = mergeLeavers({ catalog: [book(3, 'c')], previous: [], retired: [old, gone], redirects: {}, today });
+    expect(retired).toEqual([gone]);
+  });
+
+  test('a book whose slug changes forwards its old address', () => {
+    const { retired, redirects } = mergeLeavers({ catalog: [book(5, 'new-title')], previous: [book(5, 'old-title')], retired: [], redirects: {}, today });
+    expect(retired).toEqual([]);
+    expect(redirects).toEqual({ 'old-title': 'new-title' });
+  });
+
+  test('a leaver whose address another book took is an error, not a lost page', () => {
+    expect(() => mergeLeavers({ catalog: [book(7, 'e')], previous: [book(6, 'e')], retired: [], redirects: {}, today })).toThrow('books/e/');
   });
 });

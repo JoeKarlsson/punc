@@ -30,7 +30,9 @@ for (const [i, { slug }] of catalog.entries()) {
   await writeFile(`site/marks/${slug}.json.gz`, gzipSync(JSON.stringify(shelfMarks(await readText(slug))), { level: 9 }));
   if ((i + 1) % 250 === 0) console.log(`analyzed ${i + 1} of ${catalog.length}`);
 }
-const slugs = new Set(catalog.map(b => b.slug));
+// Books that left the shelf keep their marks: their pages stay (site/retired.json).
+const retired = JSON.parse(await readFile('site/retired.json', 'utf8'));
+const slugs = new Set([...catalog, ...retired].map(b => b.slug));
 for (const file of await readdir('site/marks')) {
   if (!slugs.has(file.replace(/\.json\.gz$/, ''))) await rm(join('site/marks', file));
 }

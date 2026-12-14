@@ -901,6 +901,23 @@ main {
   transform: rotate(2deg) scale(1.02);
 }
 
+/* A book that left the shelf (site/retired.json): a strip of tape and one muted line under the head */
+.retired-note {
+  margin: var(--space-5) 0 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.retired-tape {
+  display: inline-block;
+  margin-right: 0.5em;
+  padding: 0 0.4em;
+  background: var(--chalk);
+  color: var(--ink);
+  font-weight: 600;
+  transform: rotate(-1.5deg);
+}
+
 /* Says where the poster goes, since the same poster on the shelf opens the book page */
 .poster-source {
   position: absolute;

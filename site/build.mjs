@@ -779,6 +779,41 @@ await writeFile(
 `
 );
 
+// Other editions that had their own page before REPEAT_EDITIONS (site/scripts/fetch-books.mjs)
+// folded them into the edition on the shelf; Google still asks for the old pages.
+const EDITION_REDIRECTS = {
+  'adventures-of-huckleberry-finn-chapters-01-to-05': 'adventures-of-huckleberry-finn',
+  'adventures-of-sherlock-holmes': 'the-adventures-of-sherlock-holmes',
+  'gullivers-travels-into-several-remote-regions-of-the-world': 'gullivers-travels',
+  'oliver-twist-vol-1-of-3': 'oliver-twist',
+  'oliver-twist-vol-2-of-3': 'oliver-twist',
+  'the-life-and-opinions-of-tristram-shandy-gentleman': 'tristram-shandy',
+};
+const shelfSlugs = new Set(catalog.map(b => b.slug));
+for (const [from, to] of Object.entries(EDITION_REDIRECTS)) {
+  if (shelfSlugs.has(from) || !shelfSlugs.has(to)) throw new Error(`EDITION_REDIRECTS: ${from} -> ${to} needs ${from} off the shelf and ${to} on it`);
+  const target = `${SITE_URL}books/${to}/`;
+  await mkdir(join(OUT, 'books', from), { recursive: true });
+  await writeFile(
+    join(OUT, 'books', from, 'index.html'),
+    `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta http-equiv="refresh" content="0; url=${target}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${target}">
+<title>Moved · Punc</title>
+</head>
+<body>
+<p>This edition is on the shelf as <a href="${target}">another edition</a>.</p>
+</body>
+</html>
+`
+  );
+}
+
 await writePage({
   path: 'about.html',
   nav: 'about',

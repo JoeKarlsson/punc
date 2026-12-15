@@ -19,4 +19,6 @@ exclude = [
   "^https://babel\\.hathitrust\\.org/",
   # Cloudflare answers 403 to scripts on this one source page (checked 2026-12-11)
   "^https://www\\.c82\\.net/",
+  # Cloudflare answers 403 to every script on medium.com, from a home connection too (checked 2026-12-14)
+  "^https://medium\\.com/",
 ]

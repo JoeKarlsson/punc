@@ -511,6 +511,11 @@ test('the old map address lands on the map on the numbers page', async ({ page }
   await expect(page).toHaveURL(/numbers\.html#map$/);
 });
 
+test('/about/ lands on the about page', async ({ page }) => {
+  await page.goto('about/');
+  await expect(page).toHaveURL(/\/about\.html$/);
+});
+
 test('a book page names its punctuation twin', async ({ page }) => {
   await openBook(page, 'moby-dick');
   await expect(page.locator('.book-fingerprint')).toContainText('Its punctuation twin');

@@ -780,24 +780,34 @@ await writePage({
   },
 });
 
-// The map moved to the numbers page; old links land on it there.
-await writeFile(
-  join(OUT, 'map.html'),
-  `<!doctype html>
+// A page that only forwards to where its content lives now, kept out of search.
+const forwardingPage = ({ target, canonical, title, body }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
-<meta http-equiv="refresh" content="0; url=numbers.html#map">
+<meta http-equiv="refresh" content="0; url=${target}">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="${SITE_URL}numbers.html">
-<title>The map · Punc</title>
+<link rel="canonical" href="${SITE_URL}${canonical}">
+<title>${title} · Punc</title>
 </head>
 <body>
-<p>The map has moved to <a href="numbers.html#map">the numbers page</a>.</p>
+<p>${body}</p>
 </body>
 </html>
-`
+`;
+
+// The map moved to the numbers page; old links land on it there.
+await writeFile(
+  join(OUT, 'map.html'),
+  forwardingPage({ target: 'numbers.html#map', canonical: 'numbers.html', title: 'The map', body: 'The map has moved to <a href="numbers.html#map">the numbers page</a>.' })
+);
+
+// GitHub Pages answers /about from about.html but 404s /about/, which an AI assistant asked for (Plausible, 2026-12).
+await mkdir(join(OUT, 'about'), { recursive: true });
+await writeFile(
+  join(OUT, 'about', 'index.html'),
+  forwardingPage({ target: '/about.html', canonical: 'about.html', title: 'About', body: 'This page is at <a href="/about.html">/about.html</a>.' })
 );
 
 // Old book addresses that forward to a page: other editions REPEAT_EDITIONS folded
@@ -815,21 +825,7 @@ for (const [from, to] of Object.entries(redirects)) {
   await mkdir(join(OUT, 'books', from), { recursive: true });
   await writeFile(
     join(OUT, 'books', from, 'index.html'),
-    `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="${CSP}">
-<meta http-equiv="refresh" content="0; url=${target}">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="${SITE_URL}books/${to}/">
-<title>Moved · Punc</title>
-</head>
-<body>
-<p>This edition is on the shelf as <a href="${target}">another edition</a>.</p>
-</body>
-</html>
-`
+    forwardingPage({ target, canonical: `books/${to}/`, title: 'Moved', body: `This edition is on the shelf as <a href="${target}">another edition</a>.` })
   );
 }
 

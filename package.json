@@ -35,11 +35,11 @@
     "clean": "rm -rf dist",
     "prepublishOnly": "npm run clean && npm run build",
     "site:build": "node site/build.mjs",
-    "site:serve": "npm run site:build && python3 -m http.server 4597 -d site-dist",
+    "site:serve": "npm run site:build && node site/scripts/serve.mjs",
     "shelf:update": "node site/scripts/update-shelf.mjs",
     "test:e2e": "playwright test --project=chromium --project=iphone --project=pixel",
-    "test:visual": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.65.2-noble bash -c 'npm ci --no-audit --no-fund && npx playwright test --project=visual-desktop --project=visual-phone'",
-    "test:visual:update": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.65.2-noble bash -c 'npm ci --no-audit --no-fund && npx playwright test --project=visual-desktop --project=visual-phone --update-snapshots'"
+    "test:visual": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.66.0-noble bash -c 'npm ci --no-audit --no-fund && npx playwright test --project=visual-desktop --project=visual-phone'",
+    "test:visual:update": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.66.0-noble bash -c 'npm ci --no-audit --no-fund && npx playwright test --project=visual-desktop --project=visual-phone --update-snapshots'"
   },
   "keywords": [
     "punc",
@@ -73,13 +73,13 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@swc/jest": "^0.2.36",
     "@types/jest": "^30.0.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/pdfkit": "^0.17.7",
     "@types/through2": "^5.0.0",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.0.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.16.0",

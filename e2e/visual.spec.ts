@@ -30,7 +30,9 @@ async function expectShot(locator: Locator, name: string) {
     }
     return () => hidden.forEach(([el, display]) => (el.style.display = display));
   });
-  await expect(locator).toHaveScreenshot(name);
+  // Soft: a browser update shifts every shot at once, and a hard failure hid all
+  // but the first diff in each test (Playwright 1.66, punc #20).
+  await expect.soft(locator).toHaveScreenshot(name);
   await showAll.evaluate(show => show());
 }
 

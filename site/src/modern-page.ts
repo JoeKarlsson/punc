@@ -85,7 +85,7 @@ const modernThroughBook = (book: ModernBook): number[][] => {
   return TRACKED_MARKS.map((_, m) => byTenth.map(tenth => tenth[m]!));
 };
 
-const HATHITRUST_DATASET = 'https://wiki.htrc.illinois.edu/display/COM/HTRC+Derived+Datasets';
+const HATHITRUST_DATASET = 'https://htrc.atlassian.net/wiki/spaces/COM/pages/43287791/HTRC+Derived+Datasets';
 const hathiTrustRecord = (htid: string) => `https://hdl.handle.net/2027/${htid}`;
 
 export interface ModernPageContext {

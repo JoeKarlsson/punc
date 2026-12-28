@@ -175,7 +175,12 @@ jobs:
       # on a shared runner swings by a tenth or more.
       # --collect.url replaces lighthouserc.json's list; the assertions there still apply by URL.
       - name: Run Lighthouse CI
-        run: npx --yes @lhci/cli@0.15.1 autorun --collect.url="http://localhost/$PAGE"
+        # The first run on a fresh runner starts Chrome cold, right after the build: it scored 0.72-0.78 on pages
+        # that then scored 0.97-1 (2026-12-28), which left the median one slow run from failing. So one run
+        # warms it up, and autorun clears that run's report before its own three.
+        run: |
+          npx --yes @lhci/cli@0.15.1 collect --numberOfRuns=1 --url="http://localhost/$PAGE"
+          npx --yes @lhci/cli@0.15.1 autorun --collect.url="http://localhost/$PAGE"
         env:
           PAGE: ${{ matrix.page }}
 

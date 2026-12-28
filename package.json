@@ -38,8 +38,8 @@
     "site:serve": "npm run site:build && node site/scripts/serve.mjs",
     "shelf:update": "node site/scripts/update-shelf.mjs",
     "test:e2e": "playwright test --project=chromium --project=iphone --project=pixel",
-    "test:visual": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.66.0-noble bash -c 'npm ci --no-audit --no-fund && npx playwright test --project=visual-desktop --project=visual-phone'",
-    "test:visual:update": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.66.0-noble bash -c 'npm ci --no-audit --no-fund && npx playwright test --project=visual-desktop --project=visual-phone --update-snapshots'"
+    "test:visual": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v$(node -p \"require('@playwright/test/package.json').version\")-noble bash -c 'npm ci --no-audit --no-fund && npx playwright test --project=visual-desktop --project=visual-phone'",
+    "test:visual:update": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v$(node -p \"require('@playwright/test/package.json').version\")-noble bash -c 'npm ci --no-audit --no-fund && npx playwright test --project=visual-desktop --project=visual-phone --update-snapshots'"
   },
   "keywords": [
     "punc",
